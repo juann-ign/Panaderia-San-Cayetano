@@ -1,0 +1,331 @@
+@import "tailwindcss";
+@theme {
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Manrope Variable", Arial, sans-serif;
+  --color-wine: #3b141c;
+  --color-paper: #f6efe4;
+  --color-gold: #f3961c;
+}
+@layer base {
+  html {
+    scroll-padding-top: 5.8rem;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-wine);
+    font-weight: 500;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 580;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(1.7rem, 9vw, 3rem);
+  }
+  h2 {
+    font-size: clamp(1.7rem, 4vw, 3rem);
+  }
+  h3 {
+    font-size: 1.45rem;
+  }
+  a,
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+    font-weight: 750;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  :focus-visible {
+    outline: 3px solid #ae4f0a;
+    outline-offset: 4px;
+  }
+}
+@layer components {
+  .shell {
+    width: min(90%, 1280px);
+    margin-inline: auto;
+  }
+  .site-head {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #cdb9a1;
+    background: var(--color-paper);
+  }
+  .site-head .shell {
+    min-height: 68px;
+  }
+  .logo {
+    font:
+      400 clamp(20px, 6.5vw, 32px)/1 Norican,
+      cursive;
+    white-space: nowrap;
+  }
+  .logo img {
+    width: clamp(25px, 8vw, 38px);
+  }
+  .language {
+    display: grid;
+    place-items: center;
+    min-width: 34px;
+    min-height: 44px;
+    font-size: 0.87rem;
+  }
+  [aria-current="true"],
+  [aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  nav {
+    display: none;
+  }
+  nav.expanded {
+    display: grid;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 1rem 5%;
+    background: var(--color-paper);
+    box-shadow: 0 15px 30px #32130f1a;
+  }
+  nav a {
+    padding-block: 12px;
+  }
+  .btn,
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 48px;
+    border: 1px solid;
+    border-radius: 6px;
+    padding: 0.65rem 1.2rem;
+    text-align: center;
+    font-size: 0.96rem;
+    line-height: 1.3;
+  }
+  .primary,
+  .chip[aria-pressed="true"] {
+    background: var(--color-wine);
+    color: var(--color-paper);
+    border-color: var(--color-wine);
+  }
+  .chip {
+    border-radius: 30px;
+    min-height: 44px;
+    font-size: 0.88rem;
+    padding: 0.45rem 0.95rem;
+  }
+  .btn:hover,
+  .chip:hover {
+    background: #e5c8a4;
+    color: var(--color-wine);
+    text-decoration: none;
+  }
+  .landscape,
+  .scene {
+    position: relative;
+    overflow: hidden;
+    height: clamp(175px, 56vw, 335px);
+  }
+  .landscape img,
+  .scene img {
+    object-fit: cover;
+    object-position: 50% 54%;
+  }
+  .hero-copy {
+    padding: 22px 5%;
+  }
+  .eyebrow {
+    color: #87401e;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+    font-size: clamp(0.64rem, 2.8vw, 0.8rem);
+    font-weight: 800;
+    margin-bottom: 0.7rem;
+  }
+  .intro {
+    font-size: clamp(1rem, 1.35vw, 1.32rem);
+    margin-block: 0.85rem 1.35rem;
+    max-width: 42ch;
+  }
+  .actions {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .actions a {
+    flex: 1 1 auto;
+    padding-inline: 0.6rem;
+  }
+  .hours-row {
+    border-top: 1px solid #cdb9a1;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 500;
+    padding-block: 1rem;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .hours-row strong {
+    font-size: 1rem;
+    font-weight: 800;
+  }
+  .dark-section {
+    background: var(--color-wine);
+    color: var(--color-paper);
+  }
+  .dark-section .eyebrow {
+    color: #ffd197;
+  }
+  .feature {
+    display: grid;
+  }
+  .feature-copy {
+    padding: clamp(2rem, 6vw, 6.5rem) 5vw;
+    align-self: center;
+  }
+  .scene {
+    height: clamp(240px, 70vw, 360px);
+    grid-row: 1;
+  }
+  .block-space {
+    padding-block: clamp(2.25rem, 6vw, 6.5rem);
+  }
+  .product img {
+    border-radius: 8px;
+    width: 100%;
+  }
+  .item {
+    border-top: 1px solid #cdb9a1;
+    padding-block: 1rem;
+  }
+  @media (max-width: 360px) {
+    .site-head .shell {
+      gap: 0.25rem;
+      width: 95%;
+    }
+    .actions a {
+      font-size: 0.86rem;
+    }
+  }
+  @media (min-width: 768px) {
+    .hero {
+      display: grid;
+      align-items: center;
+      isolation: isolate;
+      position: relative;
+      min-height: clamp(450px, 39vw, 715px);
+      background: #151829;
+      color: white;
+    }
+    .landscape {
+      position: absolute;
+      inset: 0;
+      height: auto;
+      z-index: -1;
+    }
+    .landscape:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        transparent 36%,
+        #141727d4 60%,
+        #141727f2
+      );
+    }
+    .hero-copy {
+      margin-left: 57%;
+      padding: 3rem 4vw 3rem 0;
+      max-width: 680px;
+    }
+    .hero .eyebrow {
+      color: #ffd197;
+    }
+    .hero .primary {
+      background: var(--color-gold);
+      border-color: var(--color-gold);
+      color: var(--color-wine);
+    }
+    h1 {
+      font-size: clamp(3rem, 4.65vw, 5.4rem);
+    }
+    .actions a {
+      flex: 0 1 auto;
+      padding-inline: 1rem;
+    }
+    .feature {
+      grid-template-columns: 1fr 1fr;
+    }
+    .scene {
+      grid-row: auto;
+      min-height: 360px;
+      height: 100%;
+    }
+    .hours-row {
+      justify-content: center;
+      border: none;
+      min-height: 86px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-head .shell {
+      min-height: 84px;
+    }
+    nav,
+    nav.expanded {
+      position: static;
+      display: flex;
+      gap: 1.4rem;
+      padding: 0;
+      box-shadow: none;
+    }
+    .hours-row {
+      font-size: 1rem;
+      gap: 1.5rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .landscape img {
+      animation: settle 3.8s ease-out both;
+    }
+    .product img,
+    .btn,
+    .chip {
+      transition:
+        transform 0.3s,
+        background-color 0.25s;
+    }
+    @media (hover: hover) {
+      .product:hover img {
+        transform: translateY(-5px);
+      }
+    }
+    @supports (animation-timeline: view()) {
+      .scene img {
+        animation: settle linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 50%;
+      }
+    }
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.055);
+  }
+  to {
+    transform: scale(1);
+  }
+}
