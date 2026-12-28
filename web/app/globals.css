@@ -134,9 +134,8 @@
   .scene {
     position: relative;
     overflow: hidden;
-    height: clamp(175px, 56vw, 335px);
+    height: clamp(202px, 63vw, 365px);
   }
-  .landscape img,
   .scene img {
     object-fit: cover;
     object-position: 50% 54%;
@@ -232,6 +231,7 @@
       z-index: -1;
     }
     .landscape:after {
+      pointer-events: none;
       content: "";
       position: absolute;
       inset: 0;
@@ -294,9 +294,6 @@
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .landscape img {
-      animation: settle 3.8s ease-out both;
-    }
     .product img,
     .btn,
     .chip {
@@ -309,21 +306,6 @@
         transform: translateY(-5px);
       }
     }
-    @supports (animation-timeline: view()) {
-      .scene img {
-        animation: settle linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 50%;
-      }
-    }
-  }
-}
-@keyframes settle {
-  from {
-    transform: scale(1.055);
-  }
-  to {
-    transform: scale(1);
   }
 }
 
@@ -562,12 +544,15 @@
   .counter-gallery {
     display: flex;
     overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
     scroll-snap-type: x mandatory;
     padding-bottom: 0.6rem;
   }
   .counter-gallery .product {
     flex: 0 0 78%;
     scroll-snap-align: start;
+    outline-offset: -3px;
   }
   .counter-gallery .product h3 {
     margin-top: 0.45rem;
@@ -662,26 +647,327 @@
     min-width: 30px;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .detail-photo img {
-    animation: photo-in 0.26s ease-out both;
+/* Scroll stays native on touchscreens and trackpads. */
+.photo-rail {
+  position: relative;
+  min-width: 0;
+  isolation: isolate;
+}
+.photo-rail .frames {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.frames::-webkit-scrollbar,
+.counter-gallery::-webkit-scrollbar {
+  display: none;
+}
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+.print,
+.photo-window {
+  position: relative;
+  height: 100%;
+}
+.photo-window {
+  overflow: hidden;
+}
+.photo-window img {
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.landscape .frames {
+  height: 100%;
+  background: #777688;
+}
+.landscape .slide {
+  overflow: hidden;
+}
+.landscape .rail-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  justify-content: center;
+  color: white;
+  z-index: 1;
+  padding: 0.8rem 0 0.15rem;
+  background: linear-gradient(transparent, rgba(21, 10, 10, 0.54));
+  pointer-events: none;
+}
+.rail-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.rail-step {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  pointer-events: auto;
+  outline-offset: -3px;
+  outline-color: currentColor;
+}
+.rail-step:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+.filmstrip {
+  position: relative;
+  display: flex;
+  pointer-events: auto;
+}
+.filmstrip button {
+  width: clamp(44px, 8vw, 54px);
+  height: 44px;
+  position: relative;
+  outline-offset: -3px;
+  border-radius: 0.25rem;
+}
+.filmstrip button:focus-visible {
+  outline-color: currentColor;
+}
+.filmstrip button::before,
+.film-cursor::after {
+  content: "";
+  position: absolute;
+  height: 4px;
+  inset-inline: 3px;
+  top: calc(50% - 2px);
+  border-radius: 99px;
+  background: currentColor;
+}
+.filmstrip button::before {
+  opacity: 0.36;
+}
+.film-cursor {
+  position: absolute;
+  inset: 0 auto 0 0;
+  pointer-events: none;
+}
+.landscape .film-cursor {
+  color: #ffdf9a;
+}
+.album {
+  align-self: center;
+  padding-top: 0.5rem;
+  overflow: hidden;
+  --mat: 12%;
+}
+.album-peek {
+  position: absolute;
+  inset: 0;
+}
+.album .frames {
+  padding: 1.75rem var(--mat) 1.25rem;
+  gap: 3%;
+}
+.album .print {
+  height: auto;
+  background: #fffdf7;
+  padding: clamp(8px, 1.4vw, 14px);
+  border-radius: 3px;
+  box-shadow:
+    0 6px 15px #4829111c,
+    0 1px 2px #351c1119;
+}
+.album .print::after {
+  content: "";
+  position: absolute;
+  width: 28%;
+  height: clamp(19px, 4.5vw, 26px);
+  left: 36%;
+  top: -9px;
+  background: #e7c995cd;
+  transform: rotate(-4deg);
+  clip-path: polygon(
+    1% 0,
+    100% 0,
+    98% 25%,
+    100% 44%,
+    98% 70%,
+    100% 100%,
+    0 100%,
+    2% 78%,
+    0 55%,
+    2% 30%
+  );
+}
+.album .photo-window {
+  aspect-ratio: 1.44;
+  height: auto;
+}
+.album figcaption {
+  text-align: center;
+  font:
+    400 clamp(1.25rem, 4.7vw, 1.65rem)/1.35 Norican,
+    cursive;
+  padding: 0.65rem 0.15rem 0.15rem;
+}
+.album .rail-controls {
+  margin-top: -0.8rem;
+}
+.album .filmstrip button::before {
+  opacity: 0.2;
+}
+#story {
+  overflow: clip;
+  border-top: 1px solid #cdb9a1;
+}
+#story .feature-copy {
+  padding-top: 0.5rem;
+}
+@media (min-width: 768px) {
+  .hero > .landscape {
+    position: absolute;
   }
-  @supports (animation-timeline: view()) {
-    .card-photo,
-    .counter-gallery img {
-      animation: photo-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
+  .landscape .rail-controls {
+    justify-content: flex-start;
+    padding: 2rem 5vw 1rem;
+  }
+  /* Keep the café and tray inside the visible side of the wide hero. */
+  .landscape .slide:not(:first-child) {
+    background: #141727;
+  }
+  .landscape .slide:not(:first-child) .photo-window {
+    width: 65%;
+  }
+  .landscape .slide:not(:first-child) .photo-window::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 70%, #141727);
+  }
+  .album {
+    margin-block: 1rem;
+  }
+  #story .feature-copy {
+    padding-top: clamp(2rem, 6vw, 6.5rem);
   }
 }
-@keyframes photo-in {
+@media (prefers-reduced-motion: no-preference) {
+  .rail-step:last-of-type:not(:disabled) svg {
+    animation: hint 1s ease-in-out 0.8s 2;
+  }
+  .rail-step:enabled:active svg {
+    transform: scale(0.85);
+  }
+  .frames,
+  .counter-gallery {
+    scroll-behavior: smooth;
+  }
+  .landscape .slide:first-child img {
+    animation: winter 1.8s cubic-bezier(0.18, 0.65, 0.25, 1) both;
+  }
+  .hero-copy h1,
+  .hero-copy .intro,
+  .hero-copy .actions {
+    animation: rise 0.7s cubic-bezier(0.22, 0.7, 0.27, 1) backwards;
+  }
+  .hero-copy .intro {
+    animation-delay: 0.08s;
+  }
+  .hero-copy .actions {
+    animation-delay: 0.15s;
+  }
+  .arrived .scene img {
+    animation: focus-photo 1.25s cubic-bezier(0.18, 0.68, 0.23, 1) both;
+  }
+  .arrived .feature-copy,
+  .counter-gallery.arrived .product {
+    animation: rise 0.76s cubic-bezier(0.18, 0.68, 0.23, 1) backwards;
+  }
+  .counter-gallery.arrived .product:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  .counter-gallery.arrived .product:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+  .arrived .album {
+    animation: unfold 0.95s cubic-bezier(0.21, 0.79, 0.24, 1) both;
+  }
+  .menu-card {
+    animation: rise 0.52s cubic-bezier(0.18, 0.68, 0.23, 1) backwards;
+  }
+  .menu-card:nth-of-type(2) {
+    animation-delay: 0.06s;
+  }
+  .menu-card:nth-of-type(3) {
+    animation-delay: 0.12s;
+  }
+  .menu-card:nth-of-type(4) {
+    animation-delay: 0.18s;
+  }
+  .detail-photo {
+    overflow: hidden;
+    border-radius: 0.85rem;
+  }
+  .detail-photo img {
+    animation: focus-photo 0.55s cubic-bezier(0.18, 0.68, 0.23, 1);
+  }
+  .save-item[aria-pressed="true"] svg {
+    animation: saved 0.35s ease-out;
+  }
+  .filmstrip button:active,
+  .save-item:active,
+  .btn:active {
+    transform: scale(0.95);
+  }
+}
+@keyframes hint {
+  50% {
+    transform: translateX(5px);
+  }
+}
+@keyframes winter {
   from {
-    opacity: 0.72;
-    transform: translateY(6px);
+    transform: scale(1.17) translateX(-2%);
   }
   to {
+    transform: scale(1);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(24px);
+    opacity: 0.32;
+  }
+  to {
+    transform: none;
     opacity: 1;
-    transform: translateY(0);
+  }
+}
+@keyframes focus-photo {
+  from {
+    transform: scale(1.16);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes unfold {
+  from {
+    transform: translateY(32px) scale(0.92) rotate(-3deg);
+    opacity: 0.6;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes saved {
+  50% {
+    transform: scale(1.3) rotate(-8deg);
   }
 }

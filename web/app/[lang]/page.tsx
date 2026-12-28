@@ -1,3 +1,5 @@
+import { PhotoRail } from "@/components/photo-rail";
+import { HomeMotion } from "@/components/home-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -69,16 +71,9 @@ export default async function Home({ params }: Route) {
           __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
         }}
       />
+      <HomeMotion />
       <section className="hero">
-        <div className="landscape">
-          <Image
-            src="/nevada-lg.webp"
-            fill
-            sizes="100vw"
-            preload
-            alt={es ? "La panadería bajo la nieve" : "Our bakery in the snow"}
-          />
-        </div>
+        <PhotoRail kind="hero" lang={lang} />
         <div className="hero-copy">
           <p className="eyebrow">Gobernador Gregores · Santa Cruz</p>
           <h1>
@@ -116,7 +111,7 @@ export default async function Home({ params }: Route) {
         </div>
         <ChevronRight size={20} className="ml-auto md:ml-0" />
       </a>
-      <section className="feature dark-section">
+      <section className="feature dark-section" data-reveal>
         <div className="feature-copy">
           <p className="eyebrow">
             {es ? "Panadería y cafetería" : "Bakery & café"}
@@ -135,8 +130,12 @@ export default async function Home({ params }: Route) {
           <Image
             fill
             sizes="(min-width:768px) 50vw,100vw"
-            src="/salon.webp"
-            alt={es ? "El salón de San Cayetano" : "Seating at San Cayetano"}
+            src="/gallery/submarino.webp"
+            alt={
+              es
+                ? "Submarino y medialunas en el salón"
+                : "A hot chocolate and medialunas in our café"
+            }
           />
         </div>
       </section>
@@ -147,7 +146,7 @@ export default async function Home({ params }: Route) {
             {es ? "Menú completo" : "Full menu"}
           </Link>
         </div>
-        <div className="counter-gallery">
+        <div className="counter-gallery" data-reveal>
           {products
             .filter((p) =>
               ["medialunas", "pasta-frola", "profiterol"].includes(p.id),
@@ -171,19 +170,8 @@ export default async function Home({ params }: Route) {
             ))}
         </div>
       </section>
-      <section className="feature" id="story">
-        <div className="scene">
-          <Image
-            fill
-            sizes="(min-width:768px) 50vw,100vw"
-            src="/mapa.webp"
-            alt={
-              es
-                ? "Mapa del mundo en el salón"
-                : "The world map on our café wall"
-            }
-          />
-        </div>
+      <section className="feature" id="story" data-reveal>
+        <PhotoRail kind="story" lang={lang} />
         <div className="feature-copy">
           <p className="eyebrow">{es ? "Nuestra historia" : "Our story"}</p>
           <h2>
