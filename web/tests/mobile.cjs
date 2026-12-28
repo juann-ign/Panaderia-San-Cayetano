@@ -21,6 +21,22 @@ async function check(browser, width) {
     );
     assert.ok(overflow <= 1, "Unexpected horizontal overflow of " + overflow + " pixels");
   };
+  const search = page.getByRole("searchbox");
+  const checkSearchLayout = async () => {
+    const field = page.locator(".menu-search-field");
+    const box = await field.boundingBox();
+    const tabs = await page.locator(".menu-tabs").boundingBox();
+    const header = await page.locator(".site-head").boundingBox();
+    assert.ok(box.y >= header.y + header.height, "Header covers search");
+    assert.ok(box.x >= 0 && box.x + box.width <= width, "Search outside viewport");
+    assert.ok(tabs.y - box.y - box.height >= 8, "Filters too close to search");
+    assert.ok(await field.evaluate((el) => {
+      const { left, width, bottom } = el.getBoundingClientRect();
+      return document.elementFromPoint(left + width / 2, bottom - 1) === el;
+    }), "Search border is obscured");
+    assert.ok(await search.evaluate((el) => parseFloat(getComputedStyle(el).fontSize) >= 16));
+    await fits();
+  };
   try {
     await page.goto("http://127.0.0.1:4173/en/menu/");
     await tap("Save Medialunas");
@@ -66,9 +82,24 @@ async function check(browser, width) {
     await tap("Volver a la lista");
     await page.locator("#detail-alfajor-chico").waitFor({ state: "detached" });
     await tap("Buscar");
-    await page.getByRole("searchbox").fill("empanadas jyq");
+    await search.waitFor();
+    await checkSearchLayout();
+    await page.evaluate(() => window.scrollTo(0, 320));
+    await page.waitForFunction(() => window.scrollY > 250);
+    await checkSearchLayout();
+    await search.fill("empanadas jyq");
     await page.locator("#open-empanada-jyq").waitFor();
-    await fits();
+    await checkSearchLayout();
+    await search.press("Enter");
+    assert.ok(await search.evaluate((el) => document.activeElement !== el));
+    await tap("Borrar texto");
+    assert.equal(await search.inputValue(), "");
+    await page.locator("#open-medialunas").waitFor();
+    await tap("Dulce");
+    await checkSearchLayout();
+    await tap("Cancelar");
+    await button("Buscar").waitFor();
+    assert.equal(await button("Dulce").getAttribute("aria-pressed"), "true");
     assert.deepEqual(errors, []);
     console.log("Mobile smoke passed in WebKit at " + width + "px");
   } catch (error) {

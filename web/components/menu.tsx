@@ -142,6 +142,7 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
   const [searching, setSearching] = useState(false);
   const { selection, update, ready, temporary } = useSelection();
   const total = selection.lines.length;
+  const searchInput = useRef<HTMLInputElement>(null);
   const searchButton = useRef<HTMLButtonElement>(null);
   const toolbar = useRef<HTMLDivElement>(null);
   const [floating, setFloating] = useState(false);
@@ -167,7 +168,7 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
       if (ready) document.getElementById("saved-back")?.focus({ preventScroll: true });
     } else if (old.view !== "menu") {
       window.scrollTo(0, savedTop.current);
-      const target = open ? "detail-" + open : savedTop.current > 150 ? "saved-float" : "view-saved";
+      const target = open ? "detail-" + open : !searching && savedTop.current > 150 ? "saved-float" : "view-saved";
       document.getElementById(target)?.focus({ preventScroll: true });
     } else if (old.item && !open) {
       const trigger = document.getElementById("open-" + old.item);
@@ -209,11 +210,15 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
     triggerTop.current = document.getElementById("open-" + id)?.getBoundingClientRect().top ?? null;
     navigate({ ...route, item: id, photo: "" }, !open);
   }
-  function exitSearch() {
+  function changeSearch(value: string) {
+    setQuery(value);
     if (open) navigate({ ...route, item: "", photo: "" });
+    window.scrollTo(0, 0);
+  }
+  function exitSearch() {
+    changeSearch("");
     setSearching(false);
-    setQuery("");
-    searchButton.current?.focus();
+    searchButton.current?.focus({ preventScroll: true });
   }
 
   const options = [
@@ -305,64 +310,75 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
   const savedLabel = (es ? "Guardados" : "Saved") + " " + total;
   return (
     <div className="menu-shell">
-      <div className="menu-toolbar" ref={toolbar}>
-        <h1 className={searching ? "sr-only" : undefined}>
-          {es ? "Menú" : "Menu"}
-        </h1>
-        {searching && (
-          <input
-            autoFocus
-            type="search"
-            aria-label={es ? "Buscar un producto" : "Search the menu"}
-            placeholder={es ? "Buscar un producto" : "Search the menu"}
-            value={query}
-            onKeyDown={(e) => {
-              if (e.key === "Escape") exitSearch();
-            }}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              if (open) navigate({ ...route, item: "", photo: "" });
-            }}
-          />
-        )}
-        <button id="view-saved" className="saved-filter" onClick={showSaved} aria-label={savedLabel}>
-          <Bookmark size={17} fill={total ? "currentColor" : "none"} />
-          {searching ? total : savedLabel}
-        </button>
-        <button
-          ref={searchButton}
-          aria-expanded={searching}
-          aria-label={
-            searching
-              ? es
-                ? "Cerrar búsqueda"
-                : "Close search"
-              : es
-                ? "Buscar"
-                : "Search"
-          }
-          onClick={() => (searching ? exitSearch() : setSearching(true))}
-        >
-          {searching ? <X size={20} /> : <Search size={20} />}
-        </button>
-      </div>
-      <div
-        className="menu-tabs"
-        role="group"
-        aria-label={es ? "Categorías" : "Categories"}
-      >
-        {options.map(([key, label]) => (
-          <button
-            key={key}
-            aria-pressed={category === key}
-            onClick={() => filter(key)}
-          >
-            {label}
+      <div className={searching ? "menu-controls is-searching" : "menu-controls"}>
+        <div className="menu-toolbar" ref={toolbar}>
+          <h1 className={searching ? "sr-only" : undefined}>
+            {es ? "Menú" : "Menu"}
+          </h1>
+          {searching && (
+            <div className="menu-search-field">
+              <Search size={18} aria-hidden="true" />
+              <input
+                ref={searchInput}
+                autoFocus
+                type="search"
+                enterKeyHint="search"
+                autoComplete="off"
+                aria-label={es ? "Buscar un producto" : "Search the menu"}
+                placeholder={es ? "Buscar…" : "Search…"}
+                value={query}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") exitSearch();
+                  if (e.key === "Enter") e.currentTarget.blur();
+                }}
+                onChange={(e) => changeSearch(e.target.value)}
+              />
+              {query && (
+                <button
+                  aria-label={es ? "Borrar texto" : "Clear search"}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => {
+                    changeSearch("");
+                    searchInput.current?.focus({ preventScroll: true });
+                  }}
+                >
+                  <X size={17} aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          )}
+          <button id="view-saved" className="saved-filter" onClick={showSaved} aria-label={savedLabel}>
+            <Bookmark size={17} fill={total ? "currentColor" : "none"} />
+            {searching ? total : savedLabel}
           </button>
-        ))}
+          <button
+            ref={searchButton}
+            className="search-toggle"
+            aria-expanded={searching}
+            aria-label={searching ? undefined : es ? "Buscar" : "Search"}
+            onClick={() => (searching ? exitSearch() : setSearching(true))}
+          >
+            {searching ? (es ? "Cancelar" : "Cancel") : <Search size={20} />}
+          </button>
+        </div>
+        <div
+          className="menu-tabs"
+          role="group"
+          aria-label={es ? "Categorías" : "Categories"}
+        >
+          {options.map(([key, label]) => (
+            <button
+              key={key}
+              aria-pressed={category === key}
+              onClick={() => filter(key)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
       {warning}
-      {floating && total > 0 && (
+      {!searching && floating && total > 0 && (
         <button id="saved-float" className="saved-float" onClick={showSaved}>
           <Bookmark size={16} fill="currentColor" />
           {es ? "Ver guardados" : "View saved"} · {total}
