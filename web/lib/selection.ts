@@ -1,0 +1,124 @@
+import products from "./menu.json" with { type: "json" };
+
+export type Product = (typeof products)[number];
+export type Line = { id: string; option: string; quantity: number };
+export type Service = "here" | "away" | "";
+export type Selection = { lines: Line[]; service: Service };
+type Choice = { es: string; en: string };
+
+const choices: Record<string, Choice> = {
+  maicena: { es: "Maicena", en: "Cornstarch" },
+  chocolate: { es: "Chocolate", en: "Chocolate" },
+  blanco: { es: "Baño blanco", en: "White coating" },
+  frutas: { es: "Frutas", en: "Fruit" },
+  membrillo: { es: "Membrillo", en: "Quince" },
+  batata: { es: "Batata", en: "Sweet potato" },
+  coco: { es: "Coco y dulce de leche", en: "Coconut & dulce de leche" },
+  secos: { es: "Frutos secos", en: "Mixed nuts" },
+  jyq: { es: "Jamón y queso", en: "Ham & cheese" },
+  queso: { es: "Solo queso", en: "Cheese only" },
+  pepas: { es: "Pepas de membrillo", en: "Quince cookies" },
+  marmoladas: { es: "Marmoladas", en: "Marbled cookies" },
+  chico: { es: "200 ml", en: "200 ml" },
+  grande: { es: "1 L", en: "1 L" },
+};
+const sizes = ["chico", "grande"];
+const options: Record<string, string[]> = {
+  "alfajor-chico": ["maicena", "chocolate", "blanco", "frutas"],
+  "alfajor-grande": ["maicena", "chocolate", "frutas"],
+  "pasta-frola": ["membrillo", "batata"],
+  "croissant-xl": ["chocolate", "jyq"],
+  tartas: ["coco", "chocolate", "membrillo", "batata", "secos"],
+  tostado: ["jyq", "queso"],
+  galletas: ["chocolate", "pepas", "marmoladas"],
+  naranja: sizes,
+  manzana: sizes,
+  multifrutal: sizes,
+};
+
+const askAmount = new Set(["galletas", "chipa", "bizcochos", "pizzetas", "agua-mate"]);
+export const canCount = (id: string) => !askAmount.has(id);
+export const productFor = (id: string) => products.find((p) => p.id === id);
+export const choicesFor = (id: string) => Object.hasOwn(options, id) ? options[id] : [];
+export const choiceLabel = (key: string, lang: "es" | "en") =>
+  Object.hasOwn(choices, key) ? choices[key][lang] : "";
+
+export function photoFor(product: Product, option: string) {
+  if (!option || product.photos.length < 2) return product.photos[0];
+  return product.photos.find((key) => key === option);
+}
+
+export function makeLine(id: string, option = "", quantity = 1): Line {
+  return {
+    id,
+    option: choicesFor(id).includes(option) ? option : "",
+    quantity: canCount(id) && Number.isSafeInteger(quantity)
+      ? Math.max(1, Math.min(99, quantity)) : 1,
+  };
+}
+export const lineKey = (line: Line) => line.id + "/" + line.option;
+
+export function restoreSelection(raw: unknown): Selection {
+  const lines: Line[] = [];
+  let service: Service = "";
+  // Version one stored only a list of product IDs.
+  const items = Array.isArray(raw) ? raw
+    : raw && typeof raw === "object" && "lines" in raw ? raw.lines : [];
+  if (Array.isArray(items)) {
+    for (const item of items) {
+      const data = typeof item === "string" ? { id: item } : item;
+      if (!data || !productFor(data.id)) continue;
+      const line = makeLine(data.id, data.option, data.quantity);
+      if (!lines.some((existing) => lineKey(existing) === lineKey(line))) lines.push(line);
+    }
+  }
+  if (lines.length && raw && typeof raw === "object" && "service" in raw &&
+      (raw.service === "here" || raw.service === "away")) service = raw.service;
+  return { lines, service };
+}
+
+export function changeLine(list: Selection, old: Line, next?: Line): Selection {
+  const key = lineKey(old);
+  if (next && list.lines.some((l) => lineKey(l) !== key && lineKey(l) === lineKey(next))) {
+    return list;
+  }
+  const lines = list.lines.flatMap((l) =>
+    lineKey(l) === key ? (next ? [next] : []) : [l],
+  );
+  return { lines, service: lines.length ? list.service : "" };
+}
+
+export function toggleLine(list: Selection, line: Line): Selection {
+  if (!productFor(line.id)) return list;
+  const same = list.lines.find((l) => lineKey(l) === lineKey(line));
+  if (same) return changeLine(list, same);
+  const generic = list.lines.find((l) => l.id === line.id && !l.option);
+  if (generic && line.option) {
+    return changeLine(list, generic, { ...line, quantity: generic.quantity });
+  }
+  return { ...list, lines: [...list.lines, line] };
+}
+
+const aliases: Record<string, string> = {
+  medialunas: "croissant croissants",
+  "empanada-jyq": "empanadas jyq",
+  "empanada-carne": "empanadas beef",
+  "cafe-simple": "espresso single",
+  capuccino: "cappuccino capuchino",
+  mocaccino: "mocha",
+  "alfajor-chico": "alfajores",
+  "alfajor-grande": "alfajores",
+  "pasta-frola": "pastafrola",
+};
+const coffee = new Set(["cafe-simple", "cafe-doble", "capuccino", "mocaccino", "lagrima", "cortado"]);
+const normalize = (s: string) =>
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+export function matches(product: Product, query: string) {
+  if (!query.trim()) return true;
+  const terms = [product.name, product.es, product.en, aliases[product.id],
+    coffee.has(product.id) ? "café coffee" : "",
+    ...choicesFor(product.id).map((key) => choiceLabel(key, "es") + " " + choiceLabel(key, "en"))];
+  const haystack = normalize(terms.join(" "));
+  return normalize(query).split(/\s+/).every((word) => haystack.includes(word));
+}

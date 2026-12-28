@@ -3,27 +3,21 @@ import {
   type ReactNode,
   type CSSProperties,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
 import Image from "next/image";
 import { ArrowLeft, Bookmark, ChevronRight, Search, X } from "lucide-react";
-import { categories, type Lang } from "@/lib/site";
+import type { Lang } from "@/lib/site";
 import products from "@/lib/menu.json";
 
-type Product = (typeof products)[number];
-const normalize = (s: string) =>
-  s
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim();
-const storage = "sc-saved-products-v1";
-const photoNames: Record<string, Record<Lang, string>> = {
-  maicena: { es: "Maicena", en: "Cornstarch" },
-  chocolate: { es: "Chocolate", en: "Chocolate coating" },
-  blanco: { es: "Baño blanco", en: "White coating" },
-};
+import { useSearchParams } from "next/navigation";
+import { SavedList } from "./saved-list";
+import { useSelection } from "./use-selection";
+import { menuQuery, menuState, type MenuLocation } from "@/lib/menu-route";
+import { choiceLabel, choicesFor, makeLine, matches, toggleLine, type Product } from "@/lib/selection";
+
 const featured = ["medialunas", "pasta-frola", "alfajor-chico", "profiterol"];
 const rank = (p: Product) =>
   featured.includes(p.id) ? featured.indexOf(p.id) : featured.length;
@@ -34,25 +28,33 @@ function Detail({
   lang,
   index,
   bookmark,
+  activePhoto,
+  restore = false,
+  setPhoto,
   onClose,
 }: {
   product: Product;
   lang: Lang;
   index?: number;
   bookmark?: ReactNode;
+  activePhoto?: string;
+  restore?: boolean;
+  setPhoto?: (photo: string) => void;
   onClose: () => void;
 }) {
-  const [photo, setPhoto] = useState(product.photos[0]);
+  const photo = activePhoto || product.photos[0];
   const back = useRef<HTMLButtonElement>(null);
   const es = lang === "es";
-  const variant = photoNames[photo]?.es;
+  const variant = choiceLabel(photo, "es");
   const phrase =
     product.ask +
     (variant
       ? (photo === "blanco" ? " con " : " de ") + variant.toLowerCase()
       : "");
+  const skipEntry = useRef(restore);
   useEffect(() => {
     const el = back.current;
+    if (skipEntry.current) return;
     el?.focus({ preventScroll: true });
     el?.closest("section")?.scrollIntoView({
       block: product.photos.length ? "start" : "nearest",
@@ -73,6 +75,7 @@ function Detail({
             } as CSSProperties)
       }
       id={"detail-" + product.id}
+      tabIndex={-1}
       aria-label={product.name}
       onKeyDown={(e) => {
         if (e.key === "Escape") onClose();
@@ -93,7 +96,7 @@ function Detail({
             loading="eager"
             fetchPriority="high"
             src={"/menu/" + photo + ".webp"}
-            alt={[product.name, photoNames[photo]?.[lang]]
+            alt={[product.name, choiceLabel(photo, lang)]
               .filter(Boolean)
               .join(" · ")}
             width={1440}
@@ -108,9 +111,9 @@ function Detail({
             <button
               key={key}
               aria-pressed={key === photo}
-              onClick={() => setPhoto(key)}
+              onClick={() => setPhoto?.(key)}
             >
-              {photoNames[key]?.[lang] || key}
+              {choiceLabel(key, lang) || key}
             </button>
           ))}
         </div>
@@ -125,75 +128,94 @@ function Detail({
     </section>
   );
 }
-export function Menu({
-  lang,
-  first,
-  section,
-}: {
-  lang: Lang;
-  first: string;
-  section: string;
-}) {
-  const es = lang === "es",
-    initial = products.find((p) => p.id === first);
-  const [category, setCategory] = useState(
-    initial?.category || (Object.hasOwn(categories, section) ? section : "all"),
-  );
-  const [query, setQuery] = useState(""),
-    [searching, setSearching] = useState(false),
-    [open, setOpen] = useState(initial?.id || "");
-  const [saved, setSaved] = useState<string[]>([]),
-    [temporary, setTemporary] = useState(false);
-  const triggerTop = useRef<number | null>(null),
-    searchButton = useRef<HTMLButtonElement>(null);
+const landing: MenuLocation = { category: "all", item: "", photo: "", view: "menu" };
+
+export function MenuRoute({ lang }: { lang: Lang }) {
+  const params = useSearchParams();
+  return <Menu lang={lang} route={menuState(params)} />;
+}
+
+export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocation }) {
+  const es = lang === "es";
+  const { category, item: open, view } = route;
+  const [query, setQuery] = useState("");
+  const [searching, setSearching] = useState(false);
+  const { selection, update, ready, temporary } = useSelection();
+  const total = selection.lines.length;
+  const searchButton = useRef<HTMLButtonElement>(null);
+  const toolbar = useRef<HTMLDivElement>(null);
+  const [floating, setFloating] = useState(false);
+  const previous = useRef(route);
+  const triggerTop = useRef<number | null>(null);
+  const savedTop = useRef(0);
+
   useEffect(() => {
-    try {
-      const ids = JSON.parse(localStorage.getItem(storage) || "[]");
-      if (Array.isArray(ids))
-        setSaved(products.filter((p) => ids.includes(p.id)).map((p) => p.id));
-    } catch {
-      setTemporary(true);
+    const target = toolbar.current;
+    if (!target || !total || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setFloating(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+    }, { rootMargin: "-68px 0px 0px" });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [view, total]);
+
+  useLayoutEffect(() => {
+    const old = previous.current;
+    previous.current = route;
+    if (view !== "menu") {
+      if (view !== old.view || !ready) window.scrollTo(0, 0);
+      if (ready) document.getElementById("saved-back")?.focus({ preventScroll: true });
+    } else if (old.view !== "menu") {
+      window.scrollTo(0, savedTop.current);
+      const target = open ? "detail-" + open : savedTop.current > 150 ? "saved-float" : "view-saved";
+      document.getElementById(target)?.focus({ preventScroll: true });
+    } else if (old.item && !open) {
+      const trigger = document.getElementById("open-" + old.item);
+      if (trigger && old.category === category && !searching) {
+        trigger.focus({ preventScroll: true });
+        if (triggerTop.current != null)
+          window.scrollBy(0, trigger.getBoundingClientRect().top - triggerTop.current);
+        else trigger.scrollIntoView({ block: "center" });
+      }
+      triggerTop.current = null;
     }
-  }, []);
-  function save(id: string) {
-    const next = saved.includes(id)
-      ? saved.filter((s) => s !== id)
-      : [...saved, id];
-    setSaved(next);
-    try {
-      localStorage.setItem(storage, JSON.stringify(next));
-    } catch {
-      setTemporary(true);
+  }, [route, view, category, open, ready, searching]);
+
+  function navigate(next: MenuLocation, push = false) {
+    const url = window.location.pathname + menuQuery(next);
+    if (push) {
+      window.history.pushState({ scReturn: view, scView: next.view }, "", url);
+    } else {
+      const preserve = view === next.view && (view !== "menu" || !!next.item);
+      window.history.replaceState(preserve
+        ? { scReturn: window.history.state?.scReturn, scView: view }
+        : {}, "", url);
     }
   }
   function close() {
-    const id = open,
-      y = triggerTop.current;
-    setOpen("");
-    requestAnimationFrame(() => {
-      const trigger = document.getElementById("open-" + id);
-      trigger?.focus({ preventScroll: true });
-      if (y !== null && trigger)
-        window.scrollBy(0, trigger.getBoundingClientRect().top - y);
-      else trigger?.scrollIntoView({ block: "center" });
-    });
-  }
-  function toggle(id: string) {
-    if (id === open) {
-      close();
+    const parent = view === "counter" ? "saved" : "menu";
+    if (window.history.state?.scReturn === parent && window.history.state?.scView === view) {
+      window.history.back();
       return;
     }
-    triggerTop.current =
-      document.getElementById("open-" + id)?.getBoundingClientRect().top ??
-      null;
-    setOpen(id);
+    navigate(view === "menu" ? { ...route, item: "", photo: "" } : { ...route, view: parent });
+  }
+  function showSaved() {
+    savedTop.current = window.scrollY;
+    navigate({ ...route, view: "saved" }, true);
+  }
+  function toggle(id: string) {
+    if (id === open) return close();
+    triggerTop.current = document.getElementById("open-" + id)?.getBoundingClientRect().top ?? null;
+    navigate({ ...route, item: id, photo: "" }, !open);
   }
   function exitSearch() {
-    setOpen("");
+    if (open) navigate({ ...route, item: "", photo: "" });
     setSearching(false);
     setQuery("");
     searchButton.current?.focus();
   }
+
   const options = [
     ["all", es ? "Todo" : "All"],
     ["sweet", es ? "Dulce" : "Pastries"],
@@ -201,32 +223,32 @@ export function Menu({
     ["coffee", es ? "Cafetería" : "Hot drinks"],
     ["cold", es ? "Frías" : "Cold drinks"],
   ];
-  const rows = sorted.filter(
-    (p) =>
-      (category === "all" ||
-        category === p.category ||
-        (category === "saved" && saved.includes(p.id))) &&
-      normalize(p.name + " " + p.en + " " + p.es).includes(normalize(query)),
+  const rows = sorted.filter((p) =>
+    (category === "all" || category === p.category) && matches(p, query),
   );
-  const pictured = rows.filter((p) => p.photos.length),
-    plain = rows.filter((p) => !p.photos.length);
+  const pictured = rows.filter((p) => p.photos.length);
+  const plain = rows.filter((p) => !p.photos.length);
   const index = pictured.findIndex((p) => p.id === open);
   function filter(key: string) {
-    setCategory(key);
-    setOpen("");
+    navigate({ ...landing, category: key });
     window.scrollTo(0, 0);
   }
-  function bookmark(p: Product) {
-    const selected = saved.includes(p.id);
+
+  function bookmark(p: Product, photo = "") {
+    const option = choicesFor(p.id).includes(photo) ? photo : "";
+    const lines = selection.lines.filter((line) => line.id === p.id);
+    const existing = option ? lines.find((line) => line.option === option) : lines[0];
+    const multiple = !option && lines.length > 1;
+    const selected = !!existing;
+    const action = multiple ? (es ? "Ver guardados" : "View saved")
+      : selected ? (es ? "Quitar" : "Remove") : (es ? "Guardar" : "Save");
     return (
       <button
         className="save-item"
-        aria-label={(es ? "Guardar " : "Save ") + p.name}
-        aria-pressed={selected}
-        onClick={() => {
-          if (category === "saved" && open === p.id) setOpen("");
-          save(p.id);
-        }}
+        disabled={!ready}
+        aria-label={[action, p.name, choiceLabel(option, lang)].filter(Boolean).join(" ")}
+        aria-pressed={multiple ? undefined : selected}
+        onClick={() => multiple ? showSaved() : update(toggleLine(selection, existing || makeLine(p.id, option)))}
       >
         <Bookmark size={17} fill={selected ? "currentColor" : "none"} />
       </button>
@@ -265,25 +287,28 @@ export function Menu({
     );
   }
 
+  const warning = temporary && (
+    <p role="status">{es ? "Los guardados duran mientras esta página esté abierta."
+      : "Saved items last while this page is open."}</p>
+  );
+  if (view !== "menu") {
+    return (
+      <div className="menu-shell" aria-busy={!ready}>
+        {warning}
+        {ready && <SavedList lang={lang} selection={selection} update={update}
+          counter={view === "counter"} back={close}
+          show={() => navigate({ ...route, view: "counter" }, true)} />}
+      </div>
+    );
+  }
+
+  const savedLabel = (es ? "Guardados" : "Saved") + " " + total;
   return (
     <div className="menu-shell">
-      <div className="menu-toolbar">
+      <div className="menu-toolbar" ref={toolbar}>
         <h1 className={searching ? "sr-only" : undefined}>
           {es ? "Menú" : "Menu"}
         </h1>
-        {!searching && (
-          <button
-            className="saved-filter"
-            aria-pressed={category === "saved"}
-            onClick={() => filter(category === "saved" ? "all" : "saved")}
-          >
-            <Bookmark
-              size={17}
-              fill={category === "saved" ? "currentColor" : "none"}
-            />
-            {es ? "Guardados" : "Saved"} {saved.length}
-          </button>
-        )}
         {searching && (
           <input
             autoFocus
@@ -296,10 +321,14 @@ export function Menu({
             }}
             onChange={(e) => {
               setQuery(e.target.value);
-              setOpen("");
+              if (open) navigate({ ...route, item: "", photo: "" });
             }}
           />
         )}
+        <button id="view-saved" className="saved-filter" onClick={showSaved} aria-label={savedLabel}>
+          <Bookmark size={17} fill={total ? "currentColor" : "none"} />
+          {searching ? total : savedLabel}
+        </button>
         <button
           ref={searchButton}
           aria-expanded={searching}
@@ -332,28 +361,22 @@ export function Menu({
           </button>
         ))}
       </div>
-      {temporary && (
-        <p role="status">
-          {es
-            ? "Los guardados duran mientras esta página esté abierta."
-            : "Saved items last while this page is open."}
-        </p>
+      {warning}
+      {floating && total > 0 && (
+        <button id="saved-float" className="saved-float" onClick={showSaved}>
+          <Bookmark size={16} fill="currentColor" />
+          {es ? "Ver guardados" : "View saved"} · {total}
+        </button>
       )}
       {!rows.length && (
         <div className="py-8">
           <p>
-            {category === "saved" && !saved.length
-              ? es
-                ? "Guardá productos con el marcador."
-                : "Tap a bookmark to save a product."
-              : es
-                ? "No hay coincidencias."
-                : "No matching items."}
+            {es ? "No hay coincidencias." : "No matching items."}
           </p>
           <button
             className="chip mt-4"
             onClick={() => {
-              setCategory("all");
+              filter("all");
               setQuery("");
             }}
           >
@@ -368,7 +391,10 @@ export function Menu({
             key={open}
             product={pictured[index]}
             index={index}
-            bookmark={bookmark(pictured[index])}
+            restore={previous.current.view !== "menu" && savedTop.current > 0}
+            activePhoto={route.photo}
+            setPhoto={(photo) => navigate({ ...route, photo })}
+            bookmark={bookmark(pictured[index], route.photo || pictured[index].photos[0])}
             lang={lang}
             onClose={close}
           />
@@ -379,7 +405,7 @@ export function Menu({
           <div className="line-entry" key={p.id}>
             {card(p)}
             {open === p.id && (
-              <Detail product={p} lang={lang} onClose={close} />
+              <Detail product={p} lang={lang} onClose={close} restore={previous.current.view !== "menu" && savedTop.current > 0} />
             )}
           </div>
         ))}

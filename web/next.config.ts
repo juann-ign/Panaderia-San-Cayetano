@@ -1,8 +1,13 @@
 import type { NextConfig } from "next";
+
 const config: NextConfig = {
-  async redirects() {
-    return [{ source: "/", destination: "/en", permanent: false }];
-  },
   devIndicators: false,
+  ...(process.env.SC_STATIC_PREVIEW === "1"
+    ? { output: "export" as const, trailingSlash: true, images: { unoptimized: true } }
+    : {
+        async redirects() {
+          return [{ source: "/", destination: "/en", permanent: false }];
+        },
+      }),
 };
 export default config;

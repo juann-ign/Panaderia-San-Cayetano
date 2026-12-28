@@ -1,0 +1,102 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import products from "../lib/menu.json" with { type: "json" };
+import {
+  canCount, changeLine, choiceLabel, choicesFor, makeLine, matches,
+  photoFor, productFor, restoreSelection, toggleLine,
+} from "../lib/selection.ts";
+import { menuState, menuQuery } from "../lib/menu-route.ts";
+
+test("legacy bookmarks keep order and skip unknown products and duplicates", () => {
+  const list = restoreSelection(["cortado", "missing", "medialunas", "cortado"]);
+  assert.deepEqual(list.lines, [makeLine("cortado"), makeLine("medialunas")]);
+  assert.equal(list.service, "");
+});
+
+test("invalid stored values do not enter the counter list", () => {
+  assert.deepEqual(restoreSelection(null), { lines: [], service: "" });
+  assert.deepEqual(restoreSelection({ lines: [false, null, {}, { id: "constructor" }], service: "away" }),
+    { lines: [], service: "" });
+  assert.deepEqual(restoreSelection({ lines: [{ id: "cortado", option: "frutas", quantity: "4" }], service: "bad" }),
+    { lines: [makeLine("cortado")], service: "" });
+});
+
+test("only countable items get a stepper, bounded from 1 to 99", () => {
+  for (const id of ["chipa", "galletas", "bizcochos", "pizzetas", "agua-mate"]) {
+    assert.equal(canCount(id), false);
+    assert.equal(makeLine(id, "", 4).quantity, 1);
+  }
+  assert.equal(makeLine("cortado", "", -1).quantity, 1);
+  assert.equal(makeLine("cortado", "", 100).quantity, 99);
+});
+
+test("an explicit flavour keeps the quantity from the original bookmark", () => {
+  const generic = makeLine("alfajor-chico", "", 3);
+  const list = toggleLine({ lines: [generic], service: "here" }, makeLine("alfajor-chico", "chocolate"));
+  assert.deepEqual(list.lines, [makeLine("alfajor-chico", "chocolate", 3)]);
+  assert.equal(list.service, "here");
+});
+
+test("two flavours remain independent when editing, reloading and removing", () => {
+  const white = makeLine("alfajor-chico", "blanco");
+  const dark = makeLine("alfajor-chico", "chocolate", 2);
+  let list = toggleLine({ lines: [white], service: "away" }, dark);
+  list = restoreSelection(JSON.parse(JSON.stringify(list)));
+  assert.deepEqual(list, { lines: [white, dark], service: "away" });
+  assert.deepEqual(changeLine(list, white, dark), list);
+  assert.deepEqual(toggleLine(list, white), { lines: [dark], service: "away" });
+  assert.deepEqual(changeLine(toggleLine(list, white), dark), { lines: [], service: "" });
+});
+
+test("a fruit alfajor does not display the cornstarch photo", () => {
+  const product = productFor("alfajor-chico");
+  assert.equal(photoFor(product, "blanco"), "blanco");
+  assert.equal(photoFor(product, "frutas"), undefined);
+  assert.equal(photoFor(productFor("cortado"), ""), undefined);
+});
+
+test("choice labels and juice sizes work in both languages", () => {
+  for (const p of products) {
+    for (const option of choicesFor(p.id)) {
+      assert.ok(choiceLabel(option, "es"));
+      assert.ok(choiceLabel(option, "en"));
+    }
+  }
+  for (const id of ["naranja", "manzana", "multifrutal"]) {
+    assert.deepEqual(choicesFor(id).map((key) => choiceLabel(key, "en")), ["200 ml", "1 L"]);
+  }
+  assert.deepEqual(choicesFor("pasta-frola"), ["membrillo", "batata"]);
+});
+
+test("two juice sizes coexist after changing a quantity", () => {
+  const small = makeLine("naranja", "chico");
+  const large = makeLine("naranja", "grande");
+  const next = changeLine({ lines: [small, large], service: "here" }, small, { ...small, quantity: 2 });
+  assert.deepEqual(next.lines.map((l) => [l.option, l.quantity]), [["chico", 2], ["grande", 1]]);
+});
+
+test("search accepts accents, English names, reordered words and local abbreviations", () => {
+  for (const [id, query] of [
+    ["medialunas", "croissant"], ["cortado", "coffee"], ["cafe-simple", "CAFE"],
+    ["empanada-jyq", "jyq empanadas"], ["alfajor-chico", "alfajores baño blanco"],
+    ["pasta-frola", "   pastafrola  "], ["chipa", "CHIPA"],
+  ]) assert.ok(matches(productFor(id), query), query);
+  assert.equal(matches(productFor("cortado"), "empanada"), false);
+});
+
+test("unknown categories, products and views have safe fallbacks", () => {
+  assert.deepEqual(menuState(new URLSearchParams("item=x&category=toString&view=test&photo=x")),
+    { item: "", category: "all", view: "menu", photo: "" });
+  assert.equal(menuState(new URLSearchParams("item=cortado&category=cold")).category, "coffee");
+  assert.equal(menuState(new URLSearchParams("item=cortado&photo=chocolate")).photo, "");
+});
+
+test("language links preserve the open product, category, photo and screen only", () => {
+  for (const view of ["menu", "saved", "counter"]) {
+    const route = { category: "all", item: "alfajor-chico", photo: "blanco", view };
+    const url = menuQuery({ ...route, lines: [makeLine("medialunas")], service: "away" });
+    assert.deepEqual(menuState(new URLSearchParams(url)), route);
+    assert.equal(url.includes("medialunas"), false);
+    assert.equal(url.includes("away"), false);
+  }
+});

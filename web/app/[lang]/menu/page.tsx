@@ -1,21 +1,16 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { Menu } from "@/components/menu";
+import { Menu, MenuRoute } from "@/components/menu";
 import type { Route } from "@/lib/site";
 export async function generateMetadata({ params }: Route) {
   return { title: (await params).lang === "es" ? "Menú" : "Menu" };
 }
-export default async function MenuPage({
-  params,
-  searchParams,
-}: Route & { searchParams: Promise<{ item?: string; category?: string }> }) {
+export default async function MenuPage({ params }: Route) {
   const { lang } = await params;
   if (lang !== "es" && lang !== "en") notFound();
-  const { item, category } = await searchParams;
   return (
-    <Menu
-      lang={lang}
-      first={typeof item === "string" ? item : ""}
-      section={typeof category === "string" ? category : ""}
-    />
+    <Suspense fallback={<Menu lang={lang} />}>
+      <MenuRoute lang={lang} />
+    </Suspense>
   );
 }
