@@ -17,10 +17,10 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: 1
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
       - run: npm ci
@@ -37,4 +37,4 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           curl --silent --fail --retry 5 --retry-connrefused http://127.0.0.1:4173/en/menu/ -o /dev/null
-          NODE_PATH="$RUNNER_TEMP/sc-browser/node_modules" node tests/mobile.cjs
+          NODE_PATH="$RUNNER_TEMP/sc-browser/node_modules" node tests/mobile.cjs || { tail -n 15 "$RUNNER_TEMP/sc-server.log"; exit 1; }

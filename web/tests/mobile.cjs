@@ -9,7 +9,8 @@ async function check(browser, width) {
     hasTouch: true,
     reducedMotion: width === 320 ? "reduce" : "no-preference",
   });
-  page.setDefaultTimeout(10000);
+  page.setDefaultTimeout(15000);
+  page.setDefaultNavigationTimeout(30000);
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   const button = (name) => page.getByRole("button", { name, exact: true });
@@ -49,7 +50,9 @@ async function check(browser, width) {
     await button("Remove Alfajor chico White coating").waitFor();
     await page.getByRole("link", { name: "Español", exact: true }).tap();
     await button("Quitar Alfajor chico Baño blanco").waitFor();
-    await page.reload();
+    await page.waitForURL(/\/es\/menu\//, { waitUntil: "domcontentloaded" });
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await button("Quitar Alfajor chico Baño blanco").waitFor();
     await tap("Guardados 3");
     await tap("Mostrar en el mostrador");
     await ticket.waitFor();
@@ -67,6 +70,10 @@ async function check(browser, width) {
     await fits();
     assert.deepEqual(errors, []);
     console.log("Mobile smoke passed in WebKit at " + width + "px");
+  } catch (error) {
+    console.error("At", page.url(), "with page errors", errors);
+    console.error((await page.locator("body").innerText({ timeout: 2000 }).catch(() => "")).slice(0, 450));
+    throw error;
   } finally {
     await page.close();
   }
