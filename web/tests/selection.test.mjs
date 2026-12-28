@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import products from "../lib/menu.json" with { type: "json" };
 import {
   canCount, changeLine, choiceLabel, choicesFor, makeLine, matches,
-  photoFor, productFor, restoreSelection, toggleLine,
+  photoFor, photoOption, productFor, restoreSelection, toggleLine,
 } from "../lib/selection.ts";
 import { menuState, menuQuery } from "../lib/menu-route.ts";
 
@@ -53,6 +53,31 @@ test("a fruit alfajor does not display the cornstarch photo", () => {
   assert.equal(photoFor(product, "blanco"), "blanco");
   assert.equal(photoFor(product, "frutas"), undefined);
   assert.equal(photoFor(productFor("cortado"), ""), undefined);
+});
+
+test("the nut tart is not shown when another tart filling is selected", () => {
+  const tarts = productFor("tartas");
+  assert.equal(photoFor(tarts, ""), "secos");
+  assert.equal(photoFor(tarts, "secos"), "secos");
+  assert.equal(photoFor(tarts, "chocolate"), undefined);
+  assert.equal(photoFor(tarts, "coco"), undefined);
+});
+
+test("the large alfajor photo selects maicena without borrowing the small photo", () => {
+  const p = productFor("alfajor-grande");
+  assert.equal(photoOption(p.id, p.photos[0]), "maicena");
+  assert.equal(photoFor(p, "maicena"), "alfajor-grande-maicena");
+  assert.equal(photoFor(p, "chocolate"), undefined);
+  assert.equal(photoFor(productFor("alfajor-chico"), "maicena"), "maicena");
+});
+
+test("the white chocolate tart photo belongs only to that topping", () => {
+  const p = productFor("tarta-dulce-de-leche");
+  assert.ok(matches(p, "dark chocolate"));
+  assert.equal(photoFor(p, "dulce-blanco"), "dulce-blanco");
+  assert.equal(photoFor(p, "dulce-negro"), undefined);
+  assert.equal(photoOption(p.id, p.photos[0]), "dulce-blanco");
+  assert.ok(!productFor("lemon-pie").photos.includes("dulce-blanco"));
 });
 
 test("choice labels and juice sizes work in both languages", () => {

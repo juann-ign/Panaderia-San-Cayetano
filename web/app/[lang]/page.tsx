@@ -17,7 +17,7 @@ import {
 import { Opening } from "@/components/opening";
 import products from "@/lib/menu.json";
 import { localHours } from "@/lib/hours";
-import { bakery, type Route } from "@/lib/site";
+import { bakery, menuThumbnail, type Route } from "@/lib/site";
 
 const schema = {
   "@context": "https://schema.org",
@@ -149,7 +149,7 @@ export default async function Home({ params }: Route) {
         <div className="counter-gallery" data-reveal>
           {products
             .filter((p) =>
-              ["medialunas", "pasta-frola", "profiterol"].includes(p.id),
+              ["medialunas", "facturas", "chipa"].includes(p.id),
             )
             .map((p) => (
               <Link
@@ -160,7 +160,7 @@ export default async function Home({ params }: Route) {
                 <Image
                   width={720}
                   height={600}
-                  src={"/menu/" + p.photos[0] + ".webp"}
+                  src={menuThumbnail(p.photos[0])}
                   sizes="(min-width:640px) 30vw,90vw"
                   alt={p.name}
                 />

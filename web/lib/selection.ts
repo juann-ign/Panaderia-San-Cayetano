@@ -15,6 +15,8 @@ const choices: Record<string, Choice> = {
   batata: { es: "Batata", en: "Sweet potato" },
   coco: { es: "Coco y dulce de leche", en: "Coconut & dulce de leche" },
   secos: { es: "Frutos secos", en: "Mixed nuts" },
+  "dulce-blanco": { es: "Chocolate blanco", en: "White chocolate" },
+  "dulce-negro": { es: "Chocolate negro", en: "Dark chocolate" },
   jyq: { es: "Jamón y queso", en: "Ham & cheese" },
   queso: { es: "Solo queso", en: "Cheese only" },
   pepas: { es: "Pepas de membrillo", en: "Quince cookies" },
@@ -27,6 +29,7 @@ const options: Record<string, string[]> = {
   "alfajor-chico": ["maicena", "chocolate", "blanco", "frutas"],
   "alfajor-grande": ["maicena", "chocolate", "frutas"],
   "pasta-frola": ["membrillo", "batata"],
+  "tarta-dulce-de-leche": ["dulce-blanco", "dulce-negro"],
   "croissant-xl": ["chocolate", "jyq"],
   tartas: ["coco", "chocolate", "membrillo", "batata", "secos"],
   tostado: ["jyq", "queso"],
@@ -36,16 +39,22 @@ const options: Record<string, string[]> = {
   multifrutal: sizes,
 };
 
-const askAmount = new Set(["galletas", "chipa", "bizcochos", "pizzetas", "agua-mate"]);
+const askAmount = new Set(["galletas", "chipa", "bizcochos", "pizzetas", "agua-mate", "palitos-azucarados"]);
 export const canCount = (id: string) => !askAmount.has(id);
 export const productFor = (id: string) => products.find((p) => p.id === id);
 export const choicesFor = (id: string) => Object.hasOwn(options, id) ? options[id] : [];
 export const choiceLabel = (key: string, lang: "es" | "en") =>
   Object.hasOwn(choices, key) ? choices[key][lang] : "";
 
+// A flavour shared by several products can have a different photo for each size.
+export const photoOption = (id: string, photo: string) =>
+  choicesFor(id).find((key) => photo === key || photo === id + "-" + key) || "";
+
 export function photoFor(product: Product, option: string) {
-  if (!option || product.photos.length < 2) return product.photos[0];
-  return product.photos.find((key) => key === option);
+  const first = product.photos[0];
+  if (!option || !first) return first;
+  return product.photos.find((key) => photoOption(product.id, key) === option)
+    ?? product.photos.find((key) => !photoOption(product.id, key));
 }
 
 export function makeLine(id: string, option = "", quantity = 1): Line {

@@ -9,16 +9,21 @@ import {
 } from "react";
 import Image from "next/image";
 import { ArrowLeft, Bookmark, ChevronRight, Search, X } from "lucide-react";
-import type { Lang } from "@/lib/site";
+import { menuThumbnail, type Lang } from "@/lib/site";
 import products from "@/lib/menu.json";
 
 import { useSearchParams } from "next/navigation";
 import { SavedList } from "./saved-list";
 import { useSelection } from "./use-selection";
 import { menuQuery, menuState, type MenuLocation } from "@/lib/menu-route";
-import { choiceLabel, choicesFor, makeLine, matches, toggleLine, type Product } from "@/lib/selection";
+import { choiceLabel, makeLine, matches, photoOption, toggleLine, type Product } from "@/lib/selection";
 
-const featured = ["medialunas", "pasta-frola", "alfajor-chico", "profiterol"];
+const featured = [
+  "medialunas", "pasta-frola", "chipa", "alfajor-chico",
+  "canoncitos", "facturas", "pizzetas", "profiterol",
+  "galletas", "tarta-dulce-de-leche", "bizcochos", "tartas",
+  "alfajor-grande", "torta-frita", "palitos-azucarados",
+];
 const rank = (p: Product) =>
   featured.includes(p.id) ? featured.indexOf(p.id) : featured.length;
 const sorted = [...products].sort((a, b) => rank(a) - rank(b));
@@ -45,11 +50,13 @@ function Detail({
   const photo = activePhoto || product.photos[0];
   const back = useRef<HTMLButtonElement>(null);
   const es = lang === "es";
-  const variant = choiceLabel(photo, "es");
+  const option = photoOption(product.id, photo);
+  const variant = choiceLabel(option, "es");
+  const topping = option === "blanco" || product.id === "tarta-dulce-de-leche";
   const phrase =
     product.ask +
     (variant
-      ? (photo === "blanco" ? " con " : " de ") + variant.toLowerCase()
+      ? (topping ? " con " : " de ") + variant.toLowerCase()
       : "");
   const skipEntry = useRef(restore);
   useEffect(() => {
@@ -96,7 +103,7 @@ function Detail({
             loading="eager"
             fetchPriority="high"
             src={"/menu/" + photo + ".webp"}
-            alt={[product.name, choiceLabel(photo, lang)]
+            alt={[product.name, choiceLabel(option, lang)]
               .filter(Boolean)
               .join(" · ")}
             width={1440}
@@ -113,12 +120,19 @@ function Detail({
               aria-pressed={key === photo}
               onClick={() => setPhoto?.(key)}
             >
-              {choiceLabel(key, lang) || key}
+              {choiceLabel(photoOption(product.id, key), lang) || key}
             </button>
           ))}
         </div>
       )}
-      {photo && <p className="detail-copy">{product[lang]}</p>}
+      {photo && (
+        <p className="detail-copy">
+          {product.photos.length === 1 && variant && (
+            <strong className="block">{es ? "En la foto" : "Pictured"} · {choiceLabel(option, lang)}</strong>
+          )}
+          {product[lang]}
+        </p>
+      )}
       <p className="order-line">
         <span>{es ? "Para pedirlo" : "At the counter"}</span>
         <span lang="es">
@@ -240,7 +254,7 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
   }
 
   function bookmark(p: Product, photo = "") {
-    const option = choicesFor(p.id).includes(photo) ? photo : "";
+    const option = photoOption(p.id, photo);
     const lines = selection.lines.filter((line) => line.id === p.id);
     const existing = option ? lines.find((line) => line.option === option) : lines[0];
     const multiple = !option && lines.length > 1;
@@ -279,7 +293,7 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
               height={400}
               sizes="(min-width:900px) 250px,45vw"
               className="card-photo"
-              src={"/menu/" + p.photos[0] + ".webp"}
+              src={menuThumbnail(p.photos[0])}
               alt=""
             />
           )}

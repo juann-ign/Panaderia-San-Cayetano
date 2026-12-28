@@ -41,8 +41,17 @@
     "es": "Surtido de masas dulces según la hornada.",
     "en": "A changing selection of Argentine sweet pastries.",
     "category": "sweet",
-    "photos": [],
+    "photos": ["facturas"],
     "ask": "una factura"
+  },
+  {
+    "id": "palitos-azucarados",
+    "name": "Palitos azucarados",
+    "es": "Tiras de masa trenzada espolvoreadas con azúcar.",
+    "en": "Twisted pastry sticks dusted with sugar.",
+    "category": "sweet",
+    "photos": ["palitos-azucarados"],
+    "ask": "palitos azucarados"
   },
   {
     "id": "rogel",
@@ -59,8 +68,17 @@
     "es": "Coco y dulce de leche, chocolate, membrillo, batata o frutos secos.",
     "en": "Coconut and dulce de leche, chocolate, quince, sweet potato or nuts.",
     "category": "sweet",
-    "photos": [],
+    "photos": ["secos"],
     "ask": "una tarta"
+  },
+  {
+    "id": "tarta-dulce-de-leche",
+    "name": "Tarta de dulce de leche",
+    "es": "Con cobertura de chocolate blanco o negro.",
+    "en": "Dulce de leche tart topped with white or dark chocolate.",
+    "category": "sweet",
+    "photos": ["dulce-blanco"],
+    "ask": "una tarta de dulce de leche"
   },
   {
     "id": "lemon-pie",
@@ -77,7 +95,7 @@
     "es": "Alfajor grande de maicena, chocolate o frutas.",
     "en": "Large sandwich cookie. Cornstarch, chocolate or fruit.",
     "category": "sweet",
-    "photos": [],
+    "photos": ["alfajor-grande-maicena"],
     "ask": "un alfajor grande"
   },
   {
@@ -86,7 +104,7 @@
     "es": "Hojaldre enrollado con corazón de dulce de leche.",
     "en": "Crisp puff pastry rolls with dulce de leche.",
     "category": "sweet",
-    "photos": [],
+    "photos": ["canoncito"],
     "ask": "un cañoncito"
   },
   {
@@ -104,7 +122,7 @@
     "es": "De chocolate, pepas de membrillo o marmoladas.",
     "en": "Chocolate, quince thumbprint or marbled cookies.",
     "category": "sweet",
-    "photos": [],
+    "photos": ["galletas"],
     "ask": "galletas"
   },
   {
@@ -149,7 +167,7 @@
     "es": "Masa frita tradicional argentina.",
     "en": "Traditional Argentine fried dough.",
     "category": "bread",
-    "photos": [],
+    "photos": ["torta-frita"],
     "ask": "una torta frita"
   },
   {
@@ -176,7 +194,7 @@
     "es": "Panecillos de queso y fécula de mandioca.",
     "en": "Chewy little cheese breads made with cassava starch.",
     "category": "bread",
-    "photos": [],
+    "photos": ["chipa"],
     "ask": "chipá"
   },
   {
@@ -185,7 +203,7 @@
     "es": "Bizcochitos salados.",
     "en": "Small savoury biscuits.",
     "category": "bread",
-    "photos": [],
+    "photos": ["bizcochos"],
     "ask": "bizcochos"
   },
   {
@@ -203,7 +221,7 @@
     "es": "Pizzas individuales de tamaño chico.",
     "en": "Mini pizzas.",
     "category": "bread",
-    "photos": [],
+    "photos": ["pizzeta"],
     "ask": "pizzetas"
   },
   {

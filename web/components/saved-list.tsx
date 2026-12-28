@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Bookmark, Check, Minus, Plus, X } from "lucide-react";
-import type { Lang } from "@/lib/site";
+import { menuThumbnail, type Lang } from "@/lib/site";
 import {
   canCount, changeLine, choiceLabel, choicesFor, lineKey, makeLine, photoFor,
   productFor, type Selection,
@@ -92,7 +92,7 @@ export function SavedList({ lang, selection, update, counter, back, show }: Prop
                   const adjust = (n: number) => update(changeLine(selection, line, makeLine(id, option, n)));
                   return (
                     <li key={lineKey(line)}>
-                      {photo && <Image src={"/menu/" + photo + ".webp"} alt=""
+                      {photo && <Image src={menuThumbnail(photo)} alt=""
                         width={96} height={80} sizes="96px" />}
                       <div className="line-content">
                         <div className="line-title">
