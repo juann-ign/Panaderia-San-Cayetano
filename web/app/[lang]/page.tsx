@@ -147,7 +147,7 @@ export default async function Home({ params }: Route) {
             {es ? "Menú completo" : "Full menu"}
           </Link>
         </div>
-        <div className="grid gap-6 sm:grid-cols-3">
+        <div className="counter-gallery">
           {products
             .filter((p) =>
               ["medialunas", "pasta-frola", "profiterol"].includes(p.id),
@@ -159,7 +159,7 @@ export default async function Home({ params }: Route) {
                 className="product"
               >
                 <Image
-                  width={800}
+                  width={720}
                   height={600}
                   src={"/menu/" + p.photos[0] + ".webp"}
                   sizes="(min-width:640px) 30vw,90vw"

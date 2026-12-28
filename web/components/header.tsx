@@ -49,6 +49,15 @@ export function Header({ lang }: { lang: Lang }) {
             </Link>
           ))}
         </nav>
+        {current !== base + "/menu" && (
+          <Link
+            className="quick-menu lg:hidden"
+            href={base + "/menu"}
+            onClick={close}
+          >
+            {es ? "Menú" : "Menu"}
+          </Link>
+        )}
         <div className="flex">
           {languages.map((l) => (
             <Link

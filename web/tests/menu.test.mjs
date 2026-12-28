@@ -8,7 +8,7 @@ test("Identificadores de productos únicos", () =>
 for (const p of products)
   test(p.id, () => {
     assert.match(p.id, /^[a-z0-9-]+$/);
-    assert.ok(p.name.trim() && p.en.trim() && p.es.trim());
+    assert.ok(p.name.trim() && p.en.trim() && p.es.trim() && p.ask.trim());
     assert.ok(Object.hasOwn(categories, p.category));
     assert.ok(!("price" in p));
     for (const photo of p.photos)

@@ -5,7 +5,8 @@
     "es": "Masa suave de manteca con un toque dulce.",
     "en": "Soft, sweet Argentine crescent pastries.",
     "category": "sweet",
-    "photos": ["medialuna"]
+    "photos": ["medialuna"],
+    "ask": "una medialuna"
   },
   {
     "id": "pasta-frola",
@@ -13,7 +14,8 @@
     "es": "De membrillo o batata.",
     "en": "Lattice tart with quince or sweet potato paste.",
     "category": "sweet",
-    "photos": ["frola"]
+    "photos": ["frola"],
+    "ask": "pasta frola"
   },
   {
     "id": "profiterol",
@@ -21,7 +23,8 @@
     "es": "Masa bomba liviana y aireada con un toque de glaseado.",
     "en": "A light, airy choux pastry topped with a sweet glaze.",
     "category": "sweet",
-    "photos": ["glaseada"]
+    "photos": ["glaseada"],
+    "ask": "un profiterol"
   },
   {
     "id": "alfajor-chico",
@@ -29,7 +32,8 @@
     "es": "Alfajor individual de maicena, chocolate o frutas.",
     "en": "Small Argentine sandwich cookie. Cornstarch, chocolate or fruit.",
     "category": "sweet",
-    "photos": ["maicena", "chocolate", "blanco"]
+    "photos": ["maicena", "chocolate", "blanco"],
+    "ask": "un alfajor chico"
   },
   {
     "id": "facturas",
@@ -37,7 +41,8 @@
     "es": "Surtido de masas dulces según la hornada.",
     "en": "A changing selection of Argentine sweet pastries.",
     "category": "sweet",
-    "photos": []
+    "photos": [],
+    "ask": "una factura"
   },
   {
     "id": "rogel",
@@ -45,7 +50,8 @@
     "es": "Capas finas de masa y dulce de leche, con merengue.",
     "en": "Thin pastry layers with dulce de leche and meringue.",
     "category": "sweet",
-    "photos": []
+    "photos": [],
+    "ask": "Rogel"
   },
   {
     "id": "tartas",
@@ -53,7 +59,8 @@
     "es": "Coco y dulce de leche, chocolate, membrillo, batata o frutos secos.",
     "en": "Coconut and dulce de leche, chocolate, quince, sweet potato or nuts.",
     "category": "sweet",
-    "photos": []
+    "photos": [],
+    "ask": "una tarta"
   },
   {
     "id": "lemon-pie",
@@ -61,7 +68,8 @@
     "es": "Tarta de limón con merengue.",
     "en": "Lemon tart with meringue.",
     "category": "sweet",
-    "photos": []
+    "photos": [],
+    "ask": "lemon pie"
   },
   {
     "id": "alfajor-grande",
@@ -69,7 +77,8 @@
     "es": "Alfajor grande de maicena, chocolate o frutas.",
     "en": "Large sandwich cookie. Cornstarch, chocolate or fruit.",
     "category": "sweet",
-    "photos": []
+    "photos": [],
+    "ask": "un alfajor grande"
   },
   {
     "id": "canoncitos",
@@ -77,7 +86,8 @@
     "es": "Hojaldre enrollado con corazón de dulce de leche.",
     "en": "Crisp puff pastry rolls with dulce de leche.",
     "category": "sweet",
-    "photos": []
+    "photos": [],
+    "ask": "un cañoncito"
   },
   {
     "id": "croissant-xl",
@@ -85,7 +95,8 @@
     "es": "De chocolate o de jamón y queso.",
     "en": "An extra-large croissant with chocolate or ham and cheese.",
     "category": "sweet",
-    "photos": []
+    "photos": [],
+    "ask": "una croissant XL rellena"
   },
   {
     "id": "galletas",
@@ -93,7 +104,8 @@
     "es": "De chocolate, pepas de membrillo o marmoladas.",
     "en": "Chocolate, quince thumbprint or marbled cookies.",
     "category": "sweet",
-    "photos": []
+    "photos": [],
+    "ask": "galletas"
   },
   {
     "id": "bizcochuelo",
@@ -101,7 +113,8 @@
     "es": "Bizcochuelo de vainilla.",
     "en": "Light vanilla sponge cake.",
     "category": "sweet",
-    "photos": []
+    "photos": [],
+    "ask": "bizcochuelo"
   },
   {
     "id": "pan-dulce",
@@ -109,7 +122,8 @@
     "es": "Lo preparamos para las fiestas de fin de año.",
     "en": "Traditional Argentine sweet bread baked for the Christmas and New Year holidays.",
     "category": "sweet",
-    "photos": []
+    "photos": [],
+    "ask": "un pan dulce"
   },
   {
     "id": "tostado",
@@ -117,7 +131,8 @@
     "es": "De jamón y queso o solo queso.",
     "en": "Toasted ham and cheese or cheese sandwich.",
     "category": "bread",
-    "photos": []
+    "photos": [],
+    "ask": "un tostado"
   },
   {
     "id": "sacramento",
@@ -125,7 +140,8 @@
     "es": "Masa de medialuna rellena de jamón y queso.",
     "en": "A crescent pastry with ham and cheese.",
     "category": "bread",
-    "photos": []
+    "photos": [],
+    "ask": "un sacramento"
   },
   {
     "id": "torta-frita",
@@ -133,7 +149,8 @@
     "es": "Masa frita tradicional argentina.",
     "en": "Traditional Argentine fried dough.",
     "category": "bread",
-    "photos": []
+    "photos": [],
+    "ask": "una torta frita"
   },
   {
     "id": "empanada-jyq",
@@ -141,7 +158,8 @@
     "es": "Rellena de jamón y queso.",
     "en": "Ham and cheese empanada.",
     "category": "bread",
-    "photos": []
+    "photos": [],
+    "ask": "una empanada de jamón y queso"
   },
   {
     "id": "empanada-carne",
@@ -149,7 +167,8 @@
     "es": "Rellena de carne vacuna.",
     "en": "Beef empanada.",
     "category": "bread",
-    "photos": []
+    "photos": [],
+    "ask": "una empanada de carne"
   },
   {
     "id": "chipa",
@@ -157,7 +176,8 @@
     "es": "Panecillos de queso y fécula de mandioca.",
     "en": "Chewy little cheese breads made with cassava starch.",
     "category": "bread",
-    "photos": []
+    "photos": [],
+    "ask": "chipá"
   },
   {
     "id": "bizcochos",
@@ -165,7 +185,8 @@
     "es": "Bizcochitos salados.",
     "en": "Small savoury biscuits.",
     "category": "bread",
-    "photos": []
+    "photos": [],
+    "ask": "bizcochos"
   },
   {
     "id": "pebete",
@@ -173,7 +194,8 @@
     "es": "Pan tierno con jamón y queso.",
     "en": "Soft bread roll with ham and cheese.",
     "category": "bread",
-    "photos": []
+    "photos": [],
+    "ask": "un pebete"
   },
   {
     "id": "pizzetas",
@@ -181,7 +203,8 @@
     "es": "Pizzas individuales de tamaño chico.",
     "en": "Mini pizzas.",
     "category": "bread",
-    "photos": []
+    "photos": [],
+    "ask": "pizzetas"
   },
   {
     "id": "cafe-simple",
@@ -189,7 +212,8 @@
     "es": "Una medida de café espresso.",
     "en": "One shot of espresso.",
     "category": "coffee",
-    "photos": []
+    "photos": [],
+    "ask": "un café simple"
   },
   {
     "id": "cafe-doble",
@@ -197,7 +221,8 @@
     "es": "Dos medidas de espresso en una taza.",
     "en": "Two shots of espresso in one cup.",
     "category": "coffee",
-    "photos": []
+    "photos": [],
+    "ask": "un café doble"
   },
   {
     "id": "capuccino",
@@ -205,7 +230,8 @@
     "es": "Café con leche espumada.",
     "en": "Cappuccino with milk foam.",
     "category": "coffee",
-    "photos": []
+    "photos": [],
+    "ask": "un capuccino"
   },
   {
     "id": "mocaccino",
@@ -213,7 +239,8 @@
     "es": "Café con chocolate.",
     "en": "Mocha coffee with chocolate.",
     "category": "coffee",
-    "photos": []
+    "photos": [],
+    "ask": "un mocaccino"
   },
   {
     "id": "chocolate",
@@ -221,7 +248,8 @@
     "es": "Chocolate caliente.",
     "en": "Hot chocolate.",
     "category": "coffee",
-    "photos": []
+    "photos": [],
+    "ask": "un chocolate"
   },
   {
     "id": "chocolate-suave",
@@ -229,7 +257,8 @@
     "es": "Chocolate caliente suave.",
     "en": "Mild hot chocolate.",
     "category": "coffee",
-    "photos": []
+    "photos": [],
+    "ask": "un chocolate suave"
   },
   {
     "id": "lagrima",
@@ -237,7 +266,8 @@
     "es": "Leche caliente con apenas un toque de café.",
     "en": "Hot milk with just a splash of coffee.",
     "category": "coffee",
-    "photos": []
+    "photos": [],
+    "ask": "una lágrima"
   },
   {
     "id": "cortado",
@@ -245,7 +275,8 @@
     "es": "Café con un toque de leche.",
     "en": "Espresso with a splash of milk.",
     "category": "coffee",
-    "photos": []
+    "photos": [],
+    "ask": "un cortado"
   },
   {
     "id": "submarino",
@@ -253,7 +284,8 @@
     "es": "Leche caliente con una barra de chocolate para derretir.",
     "en": "Hot milk with a chocolate bar to melt in it.",
     "category": "coffee",
-    "photos": []
+    "photos": [],
+    "ask": "un submarino"
   },
   {
     "id": "te",
@@ -261,7 +293,8 @@
     "es": "Té caliente en taza.",
     "en": "A cup of hot tea.",
     "category": "coffee",
-    "photos": []
+    "photos": [],
+    "ask": "un té"
   },
   {
     "id": "leche",
@@ -269,7 +302,8 @@
     "es": "Leche caliente.",
     "en": "Hot milk.",
     "category": "coffee",
-    "photos": []
+    "photos": [],
+    "ask": "leche caliente"
   },
   {
     "id": "agua-mate",
@@ -277,7 +311,8 @@
     "es": "Agua caliente para el mate.",
     "en": "Hot water for mate, the Argentine herbal drink.",
     "category": "coffee",
-    "photos": []
+    "photos": [],
+    "ask": "agua caliente para el mate"
   },
   {
     "id": "naranja",
@@ -285,7 +320,8 @@
     "es": "Jugo de naranja · 200 ml o 1 L.",
     "en": "Orange juice · 200 ml or 1 L.",
     "category": "cold",
-    "photos": []
+    "photos": [],
+    "ask": "un jugo de naranja"
   },
   {
     "id": "manzana",
@@ -293,7 +329,8 @@
     "es": "Jugo de manzana · 200 ml o 1 L.",
     "en": "Apple juice · 200 ml or 1 L.",
     "category": "cold",
-    "photos": []
+    "photos": [],
+    "ask": "un jugo de manzana"
   },
   {
     "id": "multifrutal",
@@ -301,6 +338,7 @@
     "es": "Jugo de varias frutas · 200 ml o 1 L.",
     "en": "Mixed fruit juice · 200 ml or 1 L.",
     "category": "cold",
-    "photos": []
+    "photos": [],
+    "ask": "un jugo multifrutal"
   }
 ]
