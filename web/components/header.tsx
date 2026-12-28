@@ -16,6 +16,7 @@ function LanguageLinks({ lang, current, close, query = "" }: SwitchProps & { que
       {languages.map((l) => (
         <Link
           key={l}
+          prefetch={false}
           href={"/" + l + current.slice(3) + query}
           hrefLang={l}
           lang={l}

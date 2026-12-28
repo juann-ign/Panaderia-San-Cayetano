@@ -51,6 +51,7 @@ async function check(browser, width) {
     await page.getByRole("link", { name: "Español", exact: true }).tap();
     await button("Quitar Alfajor chico Baño blanco").waitFor();
     await page.waitForURL(/\/es\/menu\//, { waitUntil: "domcontentloaded" });
+    await page.waitForLoadState("networkidle");
     await page.reload({ waitUntil: "domcontentloaded" });
     await button("Quitar Alfajor chico Baño blanco").waitFor();
     await tap("Guardados 3");
