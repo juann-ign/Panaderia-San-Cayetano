@@ -5,6 +5,7 @@ import "../globals.css";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Header } from "@/components/header";
+import { pageMetadata } from "@/lib/publication";
 import { bakery, languages, type Route } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -13,16 +14,8 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: Route) {
   const { lang } = await params;
-  return {
-    title: {
-      default: bakery.name + " · " + bakery.town,
-      template: "%s | " + bakery.name,
-    },
-    description:
-      lang === "es"
-        ? "Panadería familiar y cafetería en Gobernador Gregores, Santa Cruz. Conocé nuestra carta, horarios y ubicación."
-        : "Family bakery and café in Gobernador Gregores, Patagonia. Explore Argentine pastries, coffee, opening hours and directions.",
-  };
+  if (lang !== "es" && lang !== "en") notFound();
+  return pageMetadata(lang, false, bakery.name, bakery.town);
 }
 export default async function Layout({
   children,
@@ -53,7 +46,7 @@ export default async function Layout({
             <Link href={"/" + lang + "/menu"}>
               {lang === "es" ? "Menú" : "Menu"}
             </Link>
-            <a href={bakery.maps}>
+            <a href={bakery.directions}>
               {lang === "es" ? "Cómo llegar" : "Directions"} ↗
             </a>
             <a href={bakery.review}>

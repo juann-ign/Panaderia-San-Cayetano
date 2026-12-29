@@ -31,11 +31,28 @@ Para probarlo en un celular de la misma red de confianza, usá la dirección de 
 
 ## Guardados y mostrador
 
+En el menú, el botón al lado de Guardados alterna entre cuadrícula y lista compacta. Probá `/es/menu?category=lunch&layout=list` y cambiá de idioma con una ficha abierta. Si una búsqueda solo tiene resultados en otra categoría, podés verlos sin volver a escribir.
+
 En el [menú en inglés](http://localhost:3000/en/menu), abrí Alfajor chico y guardá dos variedades desde sus fotos. Entrá en Saved, ajustá cantidades, elegí Take away y tocá Show in Spanish. Usá Edit list para volver y modificá una cantidad. Recargá y comprobá que se conserve. Alterná ES y EN desde una foto y probá volver con el navegador.
 
 La selección queda en el navegador del visitante. Se recuperan los marcadores de la versión anterior. Si el navegador bloquea el almacenamiento, se avisa que la selección es temporal. La lista sirve para mostrarla en persona, sin precios ni envío de pedidos. Los enlaces de las fichas solo conservan la categoría, el producto, la foto y la vista.
 
 Las variedades, los tamaños y los productos cuya cantidad se acuerda en el mostrador se mantienen en `lib/selection.ts`. Revisá esos datos junto con la carta cuando cambie la oferta. Para guardar dos tamaños del mismo jugo, elegí primero un tamaño y tocá Add another option.
+
+## Catálogo para ventas y control de fotos
+
+Desde `web/` con Node 22.18 o posterior, usá estos comandos en Bash. La exportación vuelve a leer el menú y sus opciones.
+
+```sh
+node scripts/catalog.mjs > San-Cayetano-Catalogo.csv
+npm run fotos
+```
+
+El CSV usa UTF-8 con BOM y separador de punto y coma. En Excel importá las columnas como texto. Hay una fila por variante o una por producto simple. Conservá `codigo` como referencia externa estable al importar o actualizar el catálogo. `foto_web` indica la imagen que se muestra en la lista de guardados y puede ser una imagen general del producto. El listado de fotos separa fichas sin imagen de variedades sin cobertura.
+
+Antes de registrar ventas, definí en el sistema interno las unidades de venta, precios vigentes y costos. Guardá el precio aplicado en cada línea del ticket para conservar los importes históricos al modificar la lista. Mantené los datos comerciales fuera de este repositorio público.
+
+Para preparar la lista de tomas en una vista previa privada, después de compilar el sitio estático, ejecutá `mkdir -p out/fotos && node scripts/catalog.mjs --sesion > out/fotos/index.html`. La lista se arma con las fotos pendientes y guarda las marcas solo en el navegador. El sitio de clientes se compila sin esta página.
 
 ## Trabajo en equipo
 
@@ -51,4 +68,8 @@ La integración a `develop` queda para revisión. Antes de publicar, configurá 
 
 ## Vista previa estática
 
-En Bash ejecutá `SC_STATIC_PREVIEW=1 npm run build` dentro de `web/`. El resultado en `out/` tiene las rutas `/en/` y `/es/` con sus menús. El alojamiento estático debe redirigir la raíz a `/en/`. La compilación normal de Next.js mantiene su propia redirección y la optimización de imágenes.
+En Bash ejecutá `SC_STATIC_PREVIEW=1 npm run build` dentro de `web/`. El resultado en `out/` tiene las rutas `/en/` y `/es/` con sus menús y un índice que redirige a inglés. La compilación normal de Next.js mantiene su propia redirección y la optimización de imágenes.
+
+## Dominio público
+
+Dejá `SITE_URL` sin definir en las vistas previas. Las páginas llevan `noindex` y se desactiva el rastreo. Esto no sustituye los controles de acceso privados. Solo en producción, configurá `SITE_URL` antes de compilar con el origen HTTPS definitivo sin ruta, parámetros ni fragmentos. Comprobá que `/robots.txt` apunte a `/sitemap.xml`, que el mapa incluya las cuatro páginas y que el enlace canónico y la vista previa de cada menú usen ese dominio.

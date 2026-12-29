@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Menu, X, MapPin } from "lucide-react";
 import { bakery, languages, type Lang } from "@/lib/site";
@@ -40,15 +40,35 @@ function MenuLanguages(props: SwitchProps) {
 export function Header({ lang }: { lang: Lang }) {
   const es = lang === "es";
   const [expanded, setExpanded] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!expanded) return;
+    function dismiss(event: Event) {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) {
+        setExpanded(false);
+      }
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, [expanded]);
   const current = usePathname().replace(/\/$/, "");
   const base = "/" + lang;
   const close = () => setExpanded(false);
   const links = { lang, current, close };
   return (
     <header
+      ref={header}
       className="site-head"
       onKeyDown={(e) => {
-        if (e.key === "Escape") close();
+        if (expanded && e.key === "Escape") {
+          close();
+          toggle.current?.focus();
+        }
       }}
     >
       <div className="shell flex items-center gap-3 md:gap-6">
@@ -70,6 +90,7 @@ export function Header({ lang }: { lang: Lang }) {
             [base + "/menu", es ? "Menú" : "Menu"],
             [base + "#visit", es ? "Horarios y ubicación" : "Hours & location"],
             [base + "#story", es ? "Historia" : "Our story"],
+            [base + "#review", es ? "Reseñas" : "Reviews"],
           ].map(([href, name]) => (
             <Link
               key={href}
@@ -95,16 +116,22 @@ export function Header({ lang }: { lang: Lang }) {
             <MenuLanguages {...links} />
           </Suspense>
         ) : <LanguageLinks {...links} />}
-        <a className="btn primary hidden xl:flex" href={bakery.maps}>
+        <a className="btn primary hidden xl:flex" href={bakery.directions}>
           <MapPin size={18} />
           {es ? "Cómo llegar" : "Directions"}
         </a>
         <button
+          ref={toggle}
           className="lg:hidden grid place-items-center min-h-11 w-10"
           aria-label={es ? "Navegación" : "Navigation"}
           aria-expanded={expanded}
           aria-controls="navigation"
-          onClick={() => setExpanded(!expanded)}
+          onClick={(e) => {
+            setExpanded(!expanded);
+            if (!expanded && e.detail === 0) {
+              requestAnimationFrame(() => header.current?.querySelector<HTMLElement>("nav a")?.focus());
+            }
+          }}
         >
           {expanded ? <X /> : <Menu />}
         </button>

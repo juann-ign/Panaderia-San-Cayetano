@@ -113,7 +113,15 @@ const aliases: Record<string, string> = {
   "empanada-jyq": "empanadas jyq",
   "empanada-carne": "empanadas beef",
   "cafe-simple": "espresso single",
-  capuccino: "cappuccino capuchino",
+  capuccino: "capuccino cappuccino capuchino",
+  tostado: "grilled cheese sandwich tostados jyq",
+  sacramento: "ham and cheese croissant jyq",
+  "croissant-xl": "jyq",
+  chipa: "chipas cheese bread",
+  "tarta-jyq": "jyq",
+  "papas-fritas": "chips french fries",
+  "pizza-muzzarella": "muzza mozzarella",
+  pancho: "hotdog",
   mocaccino: "mocha",
   "alfajor-chico": "alfajores",
   "alfajor-grande": "alfajores",
@@ -128,6 +136,10 @@ export function matches(product: Product, query: string) {
   const terms = [product.name, product.es, product.en, aliases[product.id],
     coffee.has(product.id) ? "café coffee" : "",
     ...choicesFor(product.id).map((key) => choiceLabel(key, "es") + " " + choiceLabel(key, "en"))];
-  const haystack = normalize(terms.join(" "));
-  return normalize(query).split(/\s+/).every((word) => haystack.includes(word));
+  const words = normalize(terms.join(" ")).split(/[^a-z0-9]+/);
+  const tokens = normalize(query).split(/[^a-z0-9]+/).filter(Boolean);
+  // Short words like "té" should not match "chocolate" or "pastelería".
+  return tokens.length > 0 && tokens.every((word) =>
+    words.some((candidate) => word === "te" ? candidate === word : candidate.startsWith(word)),
+  );
 }

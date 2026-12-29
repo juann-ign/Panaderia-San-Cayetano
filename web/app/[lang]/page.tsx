@@ -15,8 +15,10 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { Opening } from "@/components/opening";
+import { Address } from "@/components/address";
 import products from "@/lib/menu.json";
 import { localHours } from "@/lib/hours";
+import { origin, pageUrls } from "@/lib/publication";
 import { bakery, menuThumbnail, type Route } from "@/lib/site";
 
 const schema = {
@@ -46,8 +48,14 @@ export default async function Home({ params }: Route) {
   if (lang !== "es" && lang !== "en") notFound();
   const es = lang === "es";
   const menu = "/" + lang + "/menu";
+  const structuredData = origin ? {
+    ...schema,
+    url: pageUrls(origin, false)[lang],
+    hasMenu: pageUrls(origin, true)[lang],
+    image: [origin + "/gallery/front.webp", origin + "/menu/medialuna.webp"],
+  } : schema;
   const mapLink = (
-    <a className="btn" href={bakery.maps}>
+    <a className="btn" href={bakery.directions}>
       <MapPin size={18} />
       {es ? "Cómo llegar" : "Directions"}
     </a>
@@ -68,7 +76,7 @@ export default async function Home({ params }: Route) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
       <HomeMotion />
@@ -169,6 +177,13 @@ export default async function Home({ params }: Route) {
               </Link>
             ))}
         </div>
+        <Link className="lunch-link" href={menu + "?category=lunch"}>
+          <span>
+            <strong>{es ? "Para almorzar" : "Stopping for lunch?"}</strong>
+            {es ? "Lomitos, focaccia, pizzas y más" : "Steak sandwiches, focaccia, pizzas and more"}
+          </span>
+          <ChevronRight size={20} aria-hidden="true" />
+        </Link>
       </section>
       <section className="feature" id="story" data-reveal>
         <PhotoRail kind="story" lang={lang} />
@@ -187,14 +202,12 @@ export default async function Home({ params }: Route) {
         </div>
       </section>
       <section
-        className="shell block-space grid md:grid-cols-2 gap-10 border-t border-[#cdb9a1]"
+        className="shell block-space visit-section border-t border-[#cdb9a1]"
         id="visit"
       >
         <div>
           <h2>{es ? "Horarios y ubicación" : "Hours & location"}</h2>
-          <p className="mt-5 mb-2">
-            {bakery.street}, {bakery.town}
-          </p>
+          <Address lang={lang} />
           <Opening lang={lang} />
           <dl className="my-4 max-w-md">
             {times.map((day, i) => (
@@ -212,11 +225,23 @@ export default async function Home({ params }: Route) {
               ? "La panadería y la cafetería abren en el horario habitual incluso los feriados."
               : "The bakery and café keep regular hours on public holidays."}
           </p>
-          {mapLink}
+          <div className="visit-actions">
+            <a className="btn primary" href={bakery.directions}>
+              <MapPin size={18} />
+              {es ? "Cómo llegar" : "Directions"}
+            </a>
+            <a className="underline underline-offset-4" href={bakery.maps}>
+              {es ? "Ver en Maps" : "View on Maps"}
+            </a>
+          </div>
         </div>
         <div>
+          <Image src="/gallery/front.webp" width={1660} height={751}
+            className="visit-front" sizes="(min-width: 768px) 44vw, 90vw"
+            alt={es ? "Frente rosado con el cartel de panadería sobre las puertas blancas."
+              : "Look for the pink storefront with a Panadería sign above the white doors."} />
           <h2>{es ? "Para tu visita" : "Good to know"}</h2>
-          <ul className="grid mt-6 gap-5">
+          <ul className="amenities">
             {amenities.map(([Icon, name]) => (
               <li key={name} className="flex items-center gap-3">
                 <Icon size={21} />

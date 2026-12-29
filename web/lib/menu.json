@@ -29,8 +29,8 @@
   {
     "id": "alfajor-chico",
     "name": "Alfajor chico",
-    "es": "Alfajor individual de maicena, chocolate o frutas.",
-    "en": "Small Argentine sandwich cookie. Cornstarch, chocolate or fruit.",
+    "es": "De maicena, chocolate, baño blanco o frutas.",
+    "en": "Small sandwich cookie. Cornstarch, chocolate, white coating or fruit.",
     "category": "sweet",
     "photos": ["maicena", "chocolate", "blanco"],
     "ask": "un alfajor chico"
@@ -225,6 +225,96 @@
     "ask": "pizzetas"
   },
   {
+    "id": "lomito",
+    "name": "Lomito",
+    "es": "Sándwich de carne vacuna.",
+    "en": "Argentine steak sandwich.",
+    "category": "lunch",
+    "photos": [],
+    "ask": "un lomito"
+  },
+  {
+    "id": "pancho",
+    "name": "Pancho",
+    "es": "Salchicha en pan de pancho.",
+    "en": "A hot dog in a soft bun.",
+    "category": "lunch",
+    "photos": [],
+    "ask": "un pancho"
+  },
+  {
+    "id": "papas-fritas",
+    "name": "Papas fritas",
+    "es": "Una porción para acompañar tu almuerzo.",
+    "en": "A side of fries.",
+    "category": "lunch",
+    "photos": [],
+    "ask": "una porción de papas fritas"
+  },
+  {
+    "id": "ensalada",
+    "name": "Ensalada",
+    "es": "Consultá en el mostrador qué lleva la de hoy.",
+    "en": "Ask at the counter about today’s salad.",
+    "category": "lunch",
+    "photos": [],
+    "ask": "una ensalada"
+  },
+  {
+    "id": "focaccia",
+    "name": "Focaccia",
+    "es": "Pan italiano de miga aireada.",
+    "en": "Italian flatbread with an airy crumb.",
+    "category": "lunch",
+    "photos": [],
+    "ask": "focaccia"
+  },
+  {
+    "id": "tarta-jyq",
+    "name": "Tarta de jamón y queso",
+    "es": "Tarta salada entera, para compartir.",
+    "en": "A whole savoury ham and cheese tart to share.",
+    "category": "lunch",
+    "photos": [],
+    "ask": "una tarta entera de jamón y queso"
+  },
+  {
+    "id": "pizza-muzzarella",
+    "name": "Pizza de muzzarella",
+    "es": "La clásica con queso muzzarella.",
+    "en": "Classic mozzarella pizza.",
+    "category": "lunch",
+    "photos": [],
+    "ask": "una pizza de muzzarella"
+  },
+  {
+    "id": "pizza-napolitana",
+    "name": "Pizza napolitana",
+    "es": "Nuestra versión de la napolitana argentina.",
+    "en": "Our take on Argentina’s napolitana pizza.",
+    "category": "lunch",
+    "photos": [],
+    "ask": "una pizza napolitana"
+  },
+  {
+    "id": "pizza-especial",
+    "name": "Pizza especial",
+    "es": "La especial de la casa. Consultá qué lleva.",
+    "en": "Our house special. Ask us about the toppings.",
+    "category": "lunch",
+    "photos": [],
+    "ask": "una pizza especial"
+  },
+  {
+    "id": "pizza-de-campo",
+    "name": "Pizza de campo",
+    "es": "Pizza estilo campo. Consultá qué lleva.",
+    "en": "Country-style pizza. Ask us about the toppings.",
+    "category": "lunch",
+    "photos": [],
+    "ask": "una pizza de campo"
+  },
+  {
     "id": "cafe-simple",
     "name": "Café simple",
     "es": "Una medida de café espresso.",
@@ -244,12 +334,12 @@
   },
   {
     "id": "capuccino",
-    "name": "Capuccino",
+    "name": "Capuchino",
     "es": "Café con leche espumada.",
     "en": "Cappuccino with milk foam.",
     "category": "coffee",
     "photos": [],
-    "ask": "un capuccino"
+    "ask": "un capuchino"
   },
   {
     "id": "mocaccino",

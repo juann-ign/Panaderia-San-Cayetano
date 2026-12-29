@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 import Image from "next/image";
-import { ArrowLeft, Bookmark, ChevronRight, Search, X } from "lucide-react";
+import { ArrowLeft, Bookmark, ChevronRight, LayoutGrid, List, Search, X } from "lucide-react";
 import { menuThumbnail, type Lang } from "@/lib/site";
 import products from "@/lib/menu.json";
 
@@ -152,6 +152,7 @@ export function MenuRoute({ lang }: { lang: Lang }) {
 export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocation }) {
   const es = lang === "es";
   const { category, item: open, view } = route;
+  const compact = route.layout === "list";
   const [query, setQuery] = useState("");
   const [searching, setSearching] = useState(false);
   const { selection, update, ready, temporary } = useSelection();
@@ -159,10 +160,22 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
   const searchInput = useRef<HTMLInputElement>(null);
   const searchButton = useRef<HTMLButtonElement>(null);
   const toolbar = useRef<HTMLDivElement>(null);
+  const tabs = useRef<HTMLDivElement>(null);
   const [floating, setFloating] = useState(false);
   const previous = useRef(route);
   const triggerTop = useRef<number | null>(null);
   const savedTop = useRef(0);
+
+  useLayoutEffect(() => {
+    const rail = tabs.current;
+    const active = rail?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+    if (!rail || !active) return;
+    const { left, right } = active.getBoundingClientRect();
+    const bounds = rail.getBoundingClientRect();
+    if (left < bounds.left || right > bounds.right) {
+      rail.scrollLeft += (left + right - bounds.left - bounds.right) / 2;
+    }
+  }, [category, view, lang]);
 
   useEffect(() => {
     const target = toolbar.current;
@@ -186,11 +199,12 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
       document.getElementById(target)?.focus({ preventScroll: true });
     } else if (old.item && !open) {
       const trigger = document.getElementById("open-" + old.item);
-      if (trigger && old.category === category && !searching) {
+      if (trigger && old.category === category && route.layout === old.layout && triggerTop.current !== null) {
         trigger.focus({ preventScroll: true });
-        if (triggerTop.current != null)
-          window.scrollBy(0, trigger.getBoundingClientRect().top - triggerTop.current);
-        else trigger.scrollIntoView({ block: "center" });
+        window.scrollBy(0, trigger.getBoundingClientRect().top - triggerTop.current);
+      } else if (trigger && old.category === category && route.layout === old.layout && !searching) {
+        trigger.focus({ preventScroll: true });
+        trigger.scrollIntoView({ block: "center" });
       }
       triggerTop.current = null;
     }
@@ -225,6 +239,7 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
     navigate({ ...route, item: id, photo: "" }, !open);
   }
   function changeSearch(value: string) {
+    triggerTop.current = null;
     setQuery(value);
     if (open) navigate({ ...route, item: "", photo: "" });
     window.scrollTo(0, 0);
@@ -239,18 +254,39 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
     ["all", es ? "Todo" : "All"],
     ["sweet", es ? "Dulce" : "Pastries"],
     ["bread", es ? "Salado" : "Savoury"],
+    ["lunch", es ? "Almuerzo" : "Lunch"],
     ["coffee", es ? "Cafetería" : "Hot drinks"],
     ["cold", es ? "Frías" : "Cold drinks"],
   ];
-  const rows = sorted.filter((p) =>
-    (category === "all" || category === p.category) && matches(p, query),
-  );
-  const pictured = rows.filter((p) => p.photos.length);
-  const plain = rows.filter((p) => !p.photos.length);
+  const results = sorted.filter((p) => matches(p, query));
+  const rows = category === "all" ? results : results.filter((p) => category === p.category);
+  const pictured = compact ? [] : rows.filter((p) => p.photos.length);
+  const plain = compact ? rows : rows.filter((p) => !p.photos.length);
   const index = pictured.findIndex((p) => p.id === open);
   function filter(key: string) {
-    navigate({ ...landing, category: key });
+    if (key === category && !open) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    triggerTop.current = null;
+    navigate({ ...landing, category: key, layout: route.layout });
     window.scrollTo(0, 0);
+  }
+
+  function detail(product: Product, position?: number) {
+    return (
+      <Detail
+        key={product.id}
+        product={product}
+        index={position}
+        restore={previous.current.view !== "menu" && savedTop.current > 0}
+        activePhoto={route.photo}
+        setPhoto={(photo) => navigate({ ...route, photo })}
+        bookmark={bookmark(product, route.photo || product.photos[0])}
+        lang={lang}
+        onClose={close}
+      />
+    );
   }
 
   function bookmark(p: Product, photo = "") {
@@ -277,7 +313,7 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
     return (
       <article
         id={p.id}
-        className={p.photos.length ? "menu-card" : "menu-line"}
+        className={p.photos.length ? (compact ? "menu-line with-photo" : "menu-card") : "menu-line"}
         key={p.id}
       >
         <button
@@ -291,14 +327,16 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
             <Image
               width={480}
               height={400}
-              sizes="(min-width:900px) 250px,45vw"
+              sizes={compact ? "80px" : "(min-width:900px) 250px,45vw"}
               className="card-photo"
               src={menuThumbnail(p.photos[0])}
               alt=""
             />
           )}
-          <span className="item-name">{p.name}</span>
-          <span className="item-description">{p[lang]}</span>
+          <span>
+            <span className="item-name">{p.name}</span>
+            <span className="item-description">{p[lang]}</span>
+          </span>
           {!p.photos.length && <ChevronRight size={15} />}
         </button>
         {bookmark(p)}
@@ -365,6 +403,20 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
             <Bookmark size={17} fill={total ? "currentColor" : "none"} />
             {searching ? total : savedLabel}
           </button>
+          {!searching && (
+            <button
+              className="layout-toggle"
+              aria-label={compact
+                ? (es ? "Ver cuadrícula" : "Grid view")
+                : (es ? "Ver lista compacta" : "Compact list")}
+              onClick={() => {
+                navigate({ ...landing, category, layout: compact ? undefined : "list" });
+                window.scrollTo(0, 0);
+              }}
+            >
+              {compact ? <LayoutGrid size={19} /> : <List size={21} />}
+            </button>
+          )}
           <button
             ref={searchButton}
             className="search-toggle"
@@ -376,22 +428,33 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
           </button>
         </div>
         <div
+          ref={tabs}
           className="menu-tabs"
           role="group"
           aria-label={es ? "Categorías" : "Categories"}
         >
-          {options.map(([key, label]) => (
-            <button
-              key={key}
-              aria-pressed={category === key}
-              onClick={() => filter(key)}
-            >
-              {label}
-            </button>
-          ))}
+          {options.map(([key, label]) => {
+            const short = key === "coffee" ? (es ? "Café" : "Hot") : key === "cold" && !es ? "Cold" : "";
+            return (
+              <button
+                key={key}
+                aria-label={label}
+                aria-pressed={category === key}
+                onClick={() => filter(key)}
+              >
+                {short ? <><span className="max-[385px]:hidden">{label}</span>
+                  <span className="min-[385px]:hidden">{short}</span></> : label}
+              </button>
+            );
+          })}
         </div>
       </div>
       {warning}
+      {searching && (
+        <span role="status" className="sr-only">
+          {es ? "Productos encontrados" : "Matching items"} · {rows.length}
+        </span>
+      )}
       {!searching && floating && total > 0 && (
         <button id="saved-float" className="saved-float" onClick={showSaved}>
           <Bookmark size={16} fill="currentColor" />
@@ -401,42 +464,34 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
       {!rows.length && (
         <div className="py-8">
           <p>
-            {es ? "No hay coincidencias." : "No matching items."}
+            {results.length
+              ? (es ? "Hay coincidencias en otras categorías." : "There are matches in other categories.")
+              : (es ? "No hay coincidencias." : "No matching items.")}
           </p>
           <button
             className="chip mt-4"
             onClick={() => {
               filter("all");
-              setQuery("");
+              if (!results.length) setQuery("");
             }}
           >
-            {es ? "Ver todo" : "View all"}
+            {results.length
+              ? (es ? "Ver resultados" : "Show matches") + " (" + results.length + ")"
+              : (es ? "Ver todo" : "View all")}
           </button>
         </div>
       )}
-      <div className="menu-photos">
-        {pictured.map(card)}
-        {index >= 0 && (
-          <Detail
-            key={open}
-            product={pictured[index]}
-            index={index}
-            restore={previous.current.view !== "menu" && savedTop.current > 0}
-            activePhoto={route.photo}
-            setPhoto={(photo) => navigate({ ...route, photo })}
-            bookmark={bookmark(pictured[index], route.photo || pictured[index].photos[0])}
-            lang={lang}
-            onClose={close}
-          />
-        )}
-      </div>
+      {pictured.length > 0 && (
+        <div className="menu-photos">
+          {pictured.map(card)}
+          {index >= 0 && detail(pictured[index], index)}
+        </div>
+      )}
       <div className="menu-lines">
         {plain.map((p) => (
           <div className="line-entry" key={p.id}>
             {card(p)}
-            {open === p.id && (
-              <Detail product={p} lang={lang} onClose={close} restore={previous.current.view !== "menu" && savedTop.current > 0} />
-            )}
+            {open === p.id && detail(p)}
           </div>
         ))}
       </div>

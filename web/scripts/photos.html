@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sesión de fotos · San Cayetano</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f6efe4;color:#3b141c;font:16px/1.45 system-ui,sans-serif;margin:0 auto;max-width:640px;padding:24px 18px 76px}
+header{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+header strong{font:italic bold 21px Georgia,serif}a{color:inherit;padding:10px 0}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;margin:0}
+h1{font-size:clamp(32px,7vw,44px);margin:16px 0 6px;line-height:1.15}
+p{margin:0 0 12px;color:#614a42;font-size:14px}
+nav{position:sticky;top:0;background:#f6efe4;z-index:2;padding:10px 0 0;box-shadow:0 1px #cfbfac}
+#progress{display:flex;gap:16px;align-items:center;font-size:13px;font-weight:650}
+progress{flex:1;min-width:0;height:7px;border:0;border-radius:8px;overflow:hidden;appearance:none;background:#e1d6c6;accent-color:#804323}
+progress::-webkit-progress-bar{background:#e1d6c6}progress::-webkit-progress-value{background:#804323}
+#filters{display:flex;justify-content:space-between;gap:6px;margin-top:6px}
+button{font:600 14px system-ui,sans-serif;min-height:44px;cursor:pointer;color:inherit;background:none;border:0;border-bottom:3px solid transparent;padding:0 1px}
+button[aria-pressed=true]{border-color:#743423}
+h2{font-size:24px;margin-top:28px;margin-bottom:2px}
+label{display:flex;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid #d8c9b8;cursor:pointer;scroll-margin-top:110px}
+input{width:23px;height:23px;flex:none;margin:0;accent-color:#665b36}
+small{display:block;line-height:1.4;font-size:14px;color:#6b5043;margin-top:3px}
+input:checked+span{opacity:.7}input:checked+span b{text-decoration:line-through}
+footer{margin:36px 0 0}#empty{padding:26px 0}#save{font-size:13px}
+</style>
+</head>
+<body>
+<header><strong>San Cayetano</strong><a href="/es/menu/?layout=list">Ver menú ↗</a></header>
+<h1>Fotos para la carta</h1>
+<p>Usá la luz de costado de la ventana, un plato limpio y la misma mesa clara. Dejá margen para recortar a 6 × 5 sin cortar el producto.</p>
+<nav aria-label="Tomas">
+<div id="progress"><span id="count" aria-live="polite"></span><progress aria-label="Fotos hechas" value="0" max="1"></progress></div>
+<div id="filters">
+<button data-view="priority" aria-pressed="true">Primero</button>
+<button data-view="all" aria-pressed="false">Todas</button>
+<button data-view="todo" aria-pressed="false">Faltan</button>
+<button data-view="done" aria-pressed="false">Hechas</button>
+</div>
+</nav>
+<main></main>
+<footer>
+<p id="save">Las marcas quedan en este navegador. Subí los originales a Drive por separado.</p>
+<p>Si una variedad se ve distinta, sacale su propia foto. Para las pizzas, anotá qué lleva cada una.</p>
+</footer>
+<script>
+const tasks=/*TASKS*/[];
+const tips={
+  "empanada-carne":"Una entera y otra cortada. Orientá el relleno hacia la cámara.",
+  "empanada-jyq":"Repetí el ángulo de la de carne. Mostrá el corte y el repulgue.",
+  "lomito":"Cortalo al medio y sacá la foto a la altura del relleno.",
+  "tostado":"Dos triángulos con el relleno a la vista. Registrá los dos sabores si podés.",
+  "pizza-muzzarella":"Desde arriba, dejá entrar todo el borde. Repetí la misma distancia en las cuatro.",
+  "croissant-xl":"Un corte que muestre el interior. Una toma por relleno si están disponibles.",
+  "cortado":"A 45°, con el asa a la derecha y la superficie del café limpia.",
+  "submarino":"Mostrá juntos la leche y el chocolate antes de mezclar. Usá el servicio real.",
+  "rogel":"Porción de perfil, con las capas y el merengue en foco.",
+  "lemon-pie":"Porción de tres cuartos, con el corte de limón hacia adelante.",
+  "pan-dulce":"Sacale el envoltorio para evitar reflejos. Cortá una rodaja y mostrá la miga.",
+  "tarta-dulce-de-leche/dulce-negro":"Mismo ángulo que la de chocolate blanco. Evitá el reflejo de la ventana.",
+  "focaccia":"Una pieza y un corte de perfil para mostrar la miga.",
+  "tarta-jyq":"Tarta entera con una porción apenas separada.",
+  "papas-fritas":"Una porción real, desde arriba y apenas servida.",
+  "ensalada":"Plato completo desde arriba, sin tapar los ingredientes.",
+  "pancho":"Centrado en diagonal y con los dos extremos a la vista."
+};
+const defaults={
+  "Cafetería":"Usá la taza o el vaso real, a 45°, con luz lateral.",
+  "Bebidas frías":"Mostrá las dos presentaciones juntas si están disponibles.",
+  "Almuerzo":"Sacá la pizza desde arriba, con el borde completo.",
+  "Salado y pan":"Una pieza a 45° y un corte donde se vea el relleno.",
+  "Pastelería":"Una porción de tres cuartos. Dejá la textura en foco.",
+  "Otras variedades":"Repetí el ángulo de la variedad que ya está en la carta."
+};
+const first=Object.keys(tips).slice(0,12);
+const db="sc-photo-progress-v1";
+const unavailable=()=>document.getElementById("save").textContent="Este navegador no guarda las marcas al cerrar. Subí los originales a Drive por separado.";
+let done=new Set(),view="priority";
+try{done=new Set(JSON.parse(localStorage.getItem(db)||"[]"))}catch{unavailable()}
+function update(){
+  const n=tasks.filter(t=>done.has(t.key)).length;
+  document.getElementById("count").textContent=n+" de "+tasks.length+" hechas";
+  const progress=document.querySelector("progress");
+  progress.max=tasks.length||1;progress.value=n;
+}
+function render(){
+  const main=document.querySelector("main");
+  main.replaceChildren();
+  const items=view==="priority"?first.map(key=>tasks.find(t=>t.key===key)).filter(Boolean):
+    tasks.filter(t=>view==="all"||done.has(t.key)===(view==="done"));
+  let group="";
+  for(const {key,title,group:category} of items){
+    const section=view==="priority"?"Tomas prioritarias":category;
+    if(section!==group){
+      const h=document.createElement("h2");h.textContent=section;main.append(h);group=section;
+    }
+    const row=document.createElement("label"), box=document.createElement("input");
+    box.type="checkbox";box.checked=done.has(key);
+    box.addEventListener("change",()=>{
+      if(box.checked) done.add(key);else done.delete(key);
+      try{localStorage.setItem(db,JSON.stringify([...done]))}catch{unavailable()}
+      update();
+      if(view==="todo"||view==="done")render();
+    });
+    const copy=document.createElement("span"),name=document.createElement("b"),note=document.createElement("small");
+    name.textContent=title;note.textContent=tips[key]||defaults[category]||"Mostrá el producto completo.";
+    copy.append(name,note);row.append(box,copy);main.append(row);
+  }
+  if(!items.length){
+    const empty=document.createElement("p");empty.id="empty";
+    empty.textContent=view==="done"?"Acá van a aparecer las tomas que marques.":view==="priority"?"Revisá todas las tomas para elegir las próximas.":"Ya marcaste todas las fotos.";
+    main.append(empty);
+  }
+  update();
+}
+const buttons=document.querySelectorAll("button[data-view]");
+for(const button of buttons)button.onclick=()=>{
+  view=button.dataset.view;
+  for(const b of buttons)b.setAttribute("aria-pressed",String(b===button));
+  window.scrollTo(0,0);render();
+};
+render();
+</script>
+</body>
+</html>

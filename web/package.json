@@ -6,6 +6,8 @@
     "node": ">=22.18.0"
   },
   "scripts": {
+    "catalogo": "node scripts/catalog.mjs",
+    "fotos": "node scripts/catalog.mjs --fotos",
     "dev": "next dev",
     "build": "next build",
     "postbuild": "node scripts/menu-thumbnails.mjs",

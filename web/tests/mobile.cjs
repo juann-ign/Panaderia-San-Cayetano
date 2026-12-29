@@ -20,6 +20,11 @@ async function check(browser, width) {
       document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
     assert.ok(overflow <= 1, "Unexpected horizontal overflow of " + overflow + " pixels");
+    const tabs = page.locator(".menu-tabs");
+    if (await tabs.count()) {
+      assert.ok(await tabs.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+        "A menu category is clipped");
+    }
   };
   const search = page.getByRole("searchbox");
   const checkSearchLayout = async () => {
@@ -39,6 +44,17 @@ async function check(browser, width) {
   };
   try {
     await page.goto("http://127.0.0.1:4173/en/menu/");
+    await tap("Compact list");
+    await button("Grid view").waitFor();
+    await page.locator(".menu-line #open-chipa").tap();
+    await page.locator("#detail-chipa").waitFor();
+    assert.match(page.url(), /layout=list/);
+    await fits();
+    await tap("Back to list");
+    await page.locator("#detail-chipa").waitFor({ state: "detached" });
+    await tap("Grid view");
+    await button("Compact list").waitFor();
+    await fits();
     await tap("Save Medialunas");
     await button("Saved 1").waitFor();
     await fits();
@@ -97,6 +113,12 @@ async function check(browser, width) {
     await page.locator("#open-medialunas").waitFor();
     await tap("Dulce");
     await checkSearchLayout();
+    await search.fill("lomito");
+    await tap("Ver resultados (1)");
+    await page.locator("#open-lomito").waitFor();
+    assert.equal(await search.inputValue(), "lomito");
+    await tap("Borrar texto");
+    await tap("Dulce");
     await tap("Cancelar");
     await button("Buscar").waitFor();
     assert.equal(await button("Dulce").getAttribute("aria-pressed"), "true");
@@ -132,6 +154,18 @@ async function check(browser, width) {
     await tap("Mostrar en el mostrador");
     await ticket.waitFor();
     assert.match(await ticket.innerText(), /Chocolate negro/);
+    await fits();
+    await page.goto("http://127.0.0.1:4173/es/");
+    await fits();
+    await tap("Navegación");
+    await page.locator('nav a[href$="#review"]').waitFor();
+    await button("Navegación").press("Escape");
+    await page.locator("nav").waitFor({ state: "hidden" });
+    await page.locator('#visit a[href*="/maps/dir/"]').waitFor();
+    await page.locator('#visit a[href*="/maps/search/"]').waitFor();
+    await page.locator(".lunch-link").tap();
+    await page.locator("#open-pizza-muzzarella").waitFor();
+    assert.equal(await button("Almuerzo").getAttribute("aria-pressed"), "true");
     await fits();
     assert.deepEqual(errors, []);
     console.log("Mobile smoke passed in WebKit at " + width + "px");
