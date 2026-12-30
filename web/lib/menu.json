@@ -315,24 +315,6 @@
     "ask": "un pancho"
   },
   {
-    "id": "papas-fritas",
-    "name": "Papas fritas",
-    "es": "Una porción para acompañar tu almuerzo.",
-    "en": "A side of fries.",
-    "category": "lunch",
-    "photos": ["ref-papas-fritas"],
-    "ask": "una porción de papas fritas"
-  },
-  {
-    "id": "ensalada",
-    "name": "Ensalada",
-    "es": "Consultá en el mostrador qué lleva la de hoy.",
-    "en": "Ask at the counter about today’s salad.",
-    "category": "lunch",
-    "photos": ["ref-ensalada"],
-    "ask": "una ensalada"
-  },
-  {
     "id": "focaccia",
     "name": "Focaccia",
     "es": "Pan italiano de miga aireada.",
@@ -385,6 +367,24 @@
     "category": "lunch",
     "photos": ["ref-pizza-de-campo"],
     "ask": "una pizza de campo"
+  },
+  {
+    "id": "ensalada",
+    "name": "Ensalada",
+    "es": "Consultá en el mostrador qué lleva la de hoy.",
+    "en": "Ask at the counter about today’s salad.",
+    "category": "lunch",
+    "photos": ["ref-ensalada"],
+    "ask": "una ensalada"
+  },
+  {
+    "id": "papas-fritas",
+    "name": "Papas fritas",
+    "es": "Una porción para acompañar tu almuerzo.",
+    "en": "A side of fries.",
+    "category": "lunch",
+    "photos": ["ref-papas-fritas"],
+    "ask": "una porción de papas fritas"
   },
   {
     "id": "cafe-simple",
