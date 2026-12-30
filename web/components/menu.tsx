@@ -8,8 +8,8 @@ import {
   useState,
 } from "react";
 import Image from "next/image";
-import { ArrowLeft, Bookmark, ChevronRight, LayoutGrid, List, Search, X } from "lucide-react";
-import { isReference, menuThumbnail, type Lang } from "@/lib/site";
+import { ArrowLeft, ArrowUpRight, Bookmark, ChevronRight, LayoutGrid, List, MessageCircleHeart, Search, X } from "lucide-react";
+import { bakery, isReference, menuThumbnail, type Lang } from "@/lib/site";
 import { categoryMenu, featuredMenu } from "@/lib/menu-order";
 
 import { useSearchParams } from "next/navigation";
@@ -439,6 +439,24 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
           })}
         </div>
       </div>
+      {!searching && (
+        <a
+          href={bakery.review}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="-mt-3 mb-2 flex min-h-11 flex-wrap items-center justify-center gap-x-2 text-[0.8rem] sm:text-sm"
+        >
+          <span className="hidden items-center gap-1.5 font-medium text-[#675547] min-[375px]:flex">
+            <MessageCircleHeart size={17} aria-hidden="true" />
+            {es ? "¿Cómo estuvo todo?" : "How was your visit?"}
+          </span>
+          <span className="inline-flex items-center gap-0.5 underline underline-offset-4">
+            {es ? "Dejá tu reseña en Google" : "Review us on Google"}
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </span>
+          <span className="sr-only">{es ? " (abre otra pestaña)" : " (opens in a new tab)"}</span>
+        </a>
+      )}
       {warning}
       {searching && (
         <span role="status" className="sr-only">
