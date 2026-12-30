@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import products from "../lib/menu.json" with { type: "json" };
-import { bakery } from "../lib/site.ts";
+import { bakery, isReference } from "../lib/site.ts";
 import { publicOrigin, pageUrls } from "../lib/publication.ts";
 import { choicesFor, matches, productFor } from "../lib/selection.ts";
 import { menuState, menuQuery } from "../lib/menu-route.ts";
@@ -56,7 +56,14 @@ test("catalog has one unique code per product or option and excludes prices", ()
   assert.deepEqual(codes, products.flatMap((p) => choicesFor(p.id).length
     ? choicesFor(p.id).map((key) => p.id + "/" + key) : [p.id]));
   const report = run("--fotos");
-  for (const p of products) assert.equal(report.includes("(" + p.id + ")"), p.photos.length === 0);
+  assert.match(header, /foto_web;origen_foto$/);
+  for (const p of products) {
+    assert.equal(report.includes("(" + p.id + ")"), !p.photos.length || isReference(p.photos[0]));
+    if (isReference(p.photos[0])) {
+      assert.equal(p.photos[0], "ref-" + p.id);
+      assert.ok(records.some(line => line.includes('"/menu/' + p.photos[0] + '.webp";"referencia_ia"')));
+    }
+  }
 });
 
 test("private shooting list uses the current catalog and needs no remote scripts", () => {
@@ -65,6 +72,6 @@ test("private shooting list uses the current catalog and needs no remote scripts
   const tasks = JSON.parse(html.match(/const tasks=(\[.*\]);/)[1]);
   assert.equal(new Set(tasks.map((t) => t.key)).size, tasks.length);
   for (const p of products) {
-    assert.equal(tasks.some((t) => t.key === p.id), !p.photos.length);
+    assert.equal(tasks.some((t) => t.key === p.id), !p.photos.length || isReference(p.photos[0]));
   }
 });

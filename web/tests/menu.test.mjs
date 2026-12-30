@@ -3,6 +3,22 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import products from "../lib/menu.json" with { type: "json" };
 import { categories } from "../lib/site.ts";
+import { choicesFor, matches, productFor } from "../lib/selection.ts";
+test("cafetería, almuerzo y mostrador tienen imágenes y se buscan en ambos idiomas", () => {
+  for (const product of products) assert.ok(product.photos.length, product.id);
+  for (const [id, query] of [
+    ["americano", "cafe caliente"], ["americano-frio", "iced coffee"],
+    ["latte-saborizado", "dulce de leche"], ["cafe-para-llevar", "take away"],
+    ["empanada-pollo", "chicken empanadas"], ["sandwich-milanesa", "mila"],
+    ["hamburguesa-doble", "double burger"], ["tostadas", "jam butter"],
+    ["trufa", "truffle"], ["tarta-ricota", "ricotta"], ["chipa", "chipá"],
+    ["pasta-frola", "pasta frola"], ["pan-dulce", "fiestas"],
+  ]) assert.ok(matches(productFor(id), query), id);
+  assert.deepEqual(choicesFor("latte-saborizado"), ["vainilla", "dulce-de-leche"]);
+  assert.equal(productFor("americano-frio").category, "cold");
+  assert.equal(productFor("croissant-xl"), undefined);
+  assert.ok(!products.some(p => /waffle/i.test(p.name)));
+});
 test("Identificadores de productos únicos", () =>
   assert.equal(new Set(products.map((p) => p.id)).size, products.length));
 for (const p of products)

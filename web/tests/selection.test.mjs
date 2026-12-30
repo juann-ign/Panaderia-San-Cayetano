@@ -52,7 +52,9 @@ test("a fruit alfajor does not display the cornstarch photo", () => {
   const product = productFor("alfajor-chico");
   assert.equal(photoFor(product, "blanco"), "blanco");
   assert.equal(photoFor(product, "frutas"), undefined);
-  assert.equal(photoFor(productFor("cortado"), ""), undefined);
+  const cortado = productFor("cortado");
+  assert.equal(photoFor(cortado, ""), cortado.photos[0]);
+  assert.equal(photoFor({ ...cortado, photos: [] }, ""), undefined);
 });
 
 test("the nut tart is not shown when another tart filling is selected", () => {

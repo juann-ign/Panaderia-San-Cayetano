@@ -23,12 +23,15 @@ const choices: Record<string, Choice> = {
   marmoladas: { es: "Marmoladas", en: "Marbled cookies" },
   dulce: { es: "Dulce", en: "Sweet" },
   salada: { es: "Salada", en: "Savoury" },
+  vainilla: { es: "Vainilla", en: "Vanilla" },
+  "dulce-de-leche": { es: "Dulce de leche", en: "Dulce de leche" },
   grande: { es: "1 L", en: "1 L" },
 };
 const juiceIds = new Set(["naranja", "manzana", "multifrutal"]);
 const sizes = ["grande"];
 const options: Record<string, string[]> = {
   medialunas: ["dulce", "salada"],
+  "latte-saborizado": ["vainilla", "dulce-de-leche"],
   "alfajor-chico": ["maicena", "chocolate", "blanco", "frutas"],
   "alfajor-grande": ["maicena", "chocolate", "frutas"],
   "pasta-frola": ["membrillo", "batata"],
@@ -117,7 +120,15 @@ const aliases: Record<string, string> = {
   medialunas: "croissant croissants",
   "empanada-jyq": "empanadas jyq",
   "empanada-carne": "empanadas beef",
-  "cafe-simple": "espresso single",
+  "empanada-pollo": "empanadas chicken",
+  "cafe-simple": "espresso single café simple",
+  "americano-frio": "iced coffee café helado",
+  "cafe-para-llevar": "take away to go vending machine",
+  "latte-saborizado": "flavoured flavored",
+  "sandwich-milanesa": "mila schnitzel",
+  "hamburguesa-simple": "hamburguesas hamburger",
+  "hamburguesa-doble": "hamburguesas hamburger",
+  "cafe-doble": "double espresso café doble",
   capuccino: "capuccino cappuccino capuchino",
   tostado: "grilled cheese sandwich tostados jyq",
   sacramento: "ham and cheese croissant jyq",
@@ -129,9 +140,13 @@ const aliases: Record<string, string> = {
   mocaccino: "mocha",
   "alfajor-chico": "alfajores",
   "alfajor-grande": "alfajores",
-  "pasta-frola": "pastafrola",
+  "pasta-frola": "pasta frola",
 };
-const coffee = new Set(["cafe-simple", "cafe-doble", "capuccino", "mocaccino", "lagrima", "cortado"]);
+const coffee = new Set([
+  "cafe-simple", "cafe-doble", "capuccino", "mocaccino", "lagrima", "cortado",
+  "americano", "americano-frio", "latte", "flat-white", "latte-saborizado",
+  "cafe-con-leche", "cafe-para-llevar",
+]);
 const normalize = (s: string) =>
   s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 

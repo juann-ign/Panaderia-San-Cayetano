@@ -1,5 +1,5 @@
 import products from "../lib/menu.json" with { type: "json" };
-import { categories } from "../lib/site.ts";
+import { categories, isReference } from "../lib/site.ts";
 import { choicesFor, choiceLabel, photoFor } from "../lib/selection.ts";
 
 // Same IDs as saved selections. Neither the URL nor a translated name is a key.
@@ -19,11 +19,12 @@ const rows = products.flatMap((p) => {
       descripcion: p.es,
       descripcion_en: p.en,
       foto_web: photo ? "/menu/" + photo + ".webp" : "",
+      origen_foto: !photo ? "" : isReference(photo) ? "referencia_ia" : "local",
     };
   });
 });
 
-const pending = products.filter((p) => !p.photos.length);
+const pending = products.filter((p) => !p.photos.length || isReference(p.photos[0]));
 const missingOptions = rows.filter((r) => !r.foto_web && !pending.some((p) => p.id === r.producto_id));
 
 if (process.argv.includes("--sesion")) {
@@ -35,7 +36,7 @@ if (process.argv.includes("--sesion")) {
   ];
   process.stdout.write(template.replace("/*TASKS*/[]", () => JSON.stringify(tasks).replaceAll("<", "\\u003c")));
 } else if (process.argv.includes("--fotos")) {
-  console.log(`Sin foto principal · ${pending.length} de ${products.length} productos`);
+  console.log(`Sin foto propia · ${pending.length} de ${products.length} productos`);
   for (const [key, category] of Object.entries(categories)) {
     const group = pending.filter((p) => p.category === key);
     if (!group.length) continue;

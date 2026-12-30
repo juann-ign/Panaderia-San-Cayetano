@@ -31,6 +31,7 @@ footer{margin:36px 0 0}#empty{padding:26px 0}#save{font-size:13px}
 <body>
 <header><strong>San Cayetano</strong><a href="/es/menu/?layout=list">Ver menú ↗</a></header>
 <h1>Fotos para la carta</h1>
+<p>Las imágenes de referencia generadas con IA siguen en esta lista hasta que las reemplacemos por fotos del local.</p>
 <p>Usá la luz de costado de la ventana, un plato limpio y la misma mesa clara. Dejá margen para recortar a 6 × 5 sin cortar el producto.</p>
 <nav aria-label="Tomas">
 <div id="progress"><span id="count" aria-live="polite"></span><progress aria-label="Fotos hechas" value="0" max="1"></progress></div>
@@ -65,12 +66,18 @@ const tips={
   "tarta-jyq":"Tarta entera con una porción apenas separada.",
   "papas-fritas":"Una porción real, desde arriba y apenas servida.",
   "ensalada":"Plato completo desde arriba, sin tapar los ingredientes.",
-  "pancho":"Centrado en diagonal y con los dos extremos a la vista."
+  "pancho":"Centrado en diagonal y con los dos extremos a la vista.",
+  "empanada-pollo":"Mostrá el pollo en el corte y mantené el ángulo de las otras empanadas.",
+  "sandwich-milanesa":"Mostrá el borde de la milanesa y la altura del sándwich.",
+  "hamburguesa-simple":"A la altura del medallón, dejando ver el pan entero.",
+  "hamburguesa-doble":"Desde el mismo ángulo que la simple, con ambos medallones a la vista.",
+  "cafe-para-llevar":"Usá el vaso real de la expendedora.",
+  "latte-saborizado":"Fotografiá la bebida de vainilla y la de dulce de leche si se ven distintas."
 };
 const defaults={
   "Cafetería":"Usá la taza o el vaso real, a 45°, con luz lateral.",
   "Bebidas frías":"Mostrá la presentación tal como se entrega, con luz de costado.",
-  "Almuerzo":"Sacá la pizza desde arriba, con el borde completo.",
+  "Almuerzo":"Mostrá la porción real. Para las pizzas, desde arriba y con el borde completo.",
   "Salado y pan":"Una pieza a 45° y un corte donde se vea el relleno.",
   "Pastelería":"Una porción de tres cuartos. Dejá la textura en foco.",
   "Otras variedades":"Repetí el ángulo de la variedad que ya está en la carta."

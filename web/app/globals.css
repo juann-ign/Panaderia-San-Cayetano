@@ -569,6 +569,22 @@
   line-height: 1.22;
   font-weight: 600;
 }
+.reference-mark {
+  display: inline-block;
+  margin-inline-start: 0.38rem;
+  padding: 0.08rem 0.26rem;
+  border: 1px solid #d3c1ad;
+  border-radius: 0.3rem;
+  font: 600 0.68rem/1.15 system-ui, sans-serif;
+  color: #70513b;
+  vertical-align: 0.12em;
+}
+.reference-caption {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: #70513b;
+}
 .item-description {
   display: block;
   font-size: 0.8rem;

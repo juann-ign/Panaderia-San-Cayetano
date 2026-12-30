@@ -169,6 +169,27 @@ async function check(browser, width) {
     await page.locator("#open-pizza-muzzarella").waitFor();
     assert.equal(await button("Almuerzo").getAttribute("aria-pressed"), "true");
     await fits();
+    await page.locator("#open-hamburguesa-doble").tap();
+    const burger = page.locator("#detail-hamburguesa-doble");
+    await burger.locator("img").evaluate(img => img.decode());
+    if (await burger.locator('img[src*="/ref-"]').count()) {
+      assert.match(await burger.innerText(), /generada con IA/);
+    }
+    await fits();
+    await tap("Volver a la lista");
+    await page.goto("http://127.0.0.1:4173/en/menu/?category=coffee");
+    await page.locator("#open-latte-saborizado").tap();
+    const latte = page.locator("#detail-latte-saborizado");
+    if (await latte.locator('img[src*="/ref-"]').count()) {
+      assert.match(await latte.innerText(), /AI-generated/);
+    }
+    await latte.getByRole("button", { name: "Save Latte saborizado", exact: true }).tap();
+    await tap("Saved 4");
+    await page.getByRole("combobox", { name: /Choose option for Latte saborizado/ }).selectOption("vainilla");
+    await tap("Show in Spanish");
+    await ticket.waitFor();
+    assert.match(await ticket.innerText(), /Vainilla/);
+    await fits();
     const missing = await page.goto("http://127.0.0.1:4173/404.html");
     assert.ok(missing.ok());
     await page.getByRole("link", { name: "View menu" }).tap();

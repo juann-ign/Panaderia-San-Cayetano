@@ -10,7 +10,7 @@
   },
   {
     "id": "pasta-frola",
-    "name": "Pasta frola",
+    "name": "Pastafrola",
     "es": "De membrillo o batata.",
     "en": "Lattice tart with quince or sweet potato paste.",
     "category": "sweet",
@@ -59,12 +59,30 @@
     "es": "Capas finas de masa y dulce de leche, con merengue.",
     "en": "Thin pastry layers with dulce de leche and meringue.",
     "category": "sweet",
-    "photos": [],
+    "photos": ["ref-rogel"],
     "ask": "Rogel"
   },
   {
+    "id": "chocotorta",
+    "name": "Chocotorta",
+    "es": "Capas de galletitas de chocolate y dulce de leche.",
+    "en": "Layers of chocolate biscuits and dulce de leche cream.",
+    "category": "sweet",
+    "photos": ["ref-chocotorta"],
+    "ask": "una porción de chocotorta"
+  },
+  {
+    "id": "tarta-ricota",
+    "name": "Tarta de ricota",
+    "es": "Tarta dulce rellena de ricota.",
+    "en": "A sweet tart with a soft ricotta filling.",
+    "category": "sweet",
+    "photos": ["ref-tarta-ricota"],
+    "ask": "una porción de tarta de ricota"
+  },
+  {
     "id": "tartas",
-    "name": "Tartas",
+    "name": "Tartas de la casa",
     "es": "Coco y dulce de leche, chocolate, membrillo, batata o frutos secos.",
     "en": "Coconut and dulce de leche, chocolate, quince, sweet potato or nuts.",
     "category": "sweet",
@@ -86,7 +104,7 @@
     "es": "Tarta de limón con merengue.",
     "en": "Lemon tart with meringue.",
     "category": "sweet",
-    "photos": [],
+    "photos": ["ref-lemon-pie"],
     "ask": "lemon pie"
   },
   {
@@ -108,6 +126,24 @@
     "ask": "un cañoncito"
   },
   {
+    "id": "tartaleta",
+    "name": "Tartaleta",
+    "es": "Tarta dulce individual. Consultá el sabor de hoy.",
+    "en": "Individual sweet tart. Ask about today’s flavour.",
+    "category": "sweet",
+    "photos": ["ref-tartaleta"],
+    "ask": "una tartaleta"
+  },
+  {
+    "id": "trufa",
+    "name": "Trufa",
+    "es": "Un bocado de chocolate.",
+    "en": "A bite-sized chocolate truffle.",
+    "category": "sweet",
+    "photos": ["ref-trufa"],
+    "ask": "una trufa"
+  },
+  {
     "id": "galletas",
     "name": "Galletas",
     "es": "De chocolate, pepas de membrillo o marmoladas.",
@@ -122,7 +158,7 @@
     "es": "Bizcochuelo de vainilla.",
     "en": "Light vanilla sponge cake.",
     "category": "sweet",
-    "photos": [],
+    "photos": ["ref-bizcochuelo"],
     "ask": "bizcochuelo"
   },
   {
@@ -131,8 +167,17 @@
     "es": "Lo preparamos para las fiestas de fin de año.",
     "en": "Traditional Argentine sweet bread baked for the Christmas and New Year holidays.",
     "category": "sweet",
-    "photos": [],
+    "photos": ["ref-pan-dulce"],
     "ask": "un pan dulce"
+  },
+  {
+    "id": "tostadas",
+    "name": "Tostadas con dulce y manteca",
+    "es": "Pan tostado con dulce y manteca para untar.",
+    "en": "Toast served with jam and butter.",
+    "category": "bread",
+    "photos": ["ref-tostadas"],
+    "ask": "unas tostadas con dulce y manteca"
   },
   {
     "id": "tostado",
@@ -140,16 +185,16 @@
     "es": "De jamón y queso o solo queso.",
     "en": "Toasted ham and cheese or cheese sandwich.",
     "category": "bread",
-    "photos": [],
+    "photos": ["ref-tostado"],
     "ask": "un tostado"
   },
   {
     "id": "sacramento",
-    "name": "Sacramentos",
+    "name": "Sacramento de jamón y queso",
     "es": "Masa de medialuna rellena de jamón y queso.",
     "en": "A crescent pastry with ham and cheese.",
     "category": "bread",
-    "photos": [],
+    "photos": ["ref-sacramento"],
     "ask": "un sacramento"
   },
   {
@@ -167,7 +212,7 @@
     "es": "Rellena de jamón y queso.",
     "en": "Ham and cheese empanada.",
     "category": "bread",
-    "photos": [],
+    "photos": ["ref-empanada-jyq"],
     "ask": "una empanada de jamón y queso"
   },
   {
@@ -176,8 +221,17 @@
     "es": "Rellena de carne vacuna.",
     "en": "Beef empanada.",
     "category": "bread",
-    "photos": [],
+    "photos": ["ref-empanada-carne"],
     "ask": "una empanada de carne"
+  },
+  {
+    "id": "empanada-pollo",
+    "name": "Empanada de pollo",
+    "es": "Masa rellena de pollo.",
+    "en": "Argentine pastry filled with chicken.",
+    "category": "bread",
+    "photos": ["ref-empanada-pollo"],
+    "ask": "una empanada de pollo"
   },
   {
     "id": "chipa",
@@ -199,11 +253,11 @@
   },
   {
     "id": "pebete",
-    "name": "Pebetes",
+    "name": "Pebete de jamón y queso",
     "es": "Pan tierno con jamón y queso.",
     "en": "Soft bread roll with ham and cheese.",
     "category": "bread",
-    "photos": [],
+    "photos": ["ref-pebete"],
     "ask": "un pebete"
   },
   {
@@ -216,13 +270,40 @@
     "ask": "pizzetas"
   },
   {
+    "id": "sandwich-milanesa",
+    "name": "Sándwich de milanesa",
+    "es": "Milanesa al pan.",
+    "en": "A breaded cutlet served in a bread roll.",
+    "category": "lunch",
+    "photos": ["ref-sandwich-milanesa"],
+    "ask": "un sándwich de milanesa"
+  },
+  {
     "id": "lomito",
     "name": "Lomito",
     "es": "Sándwich de carne vacuna.",
     "en": "Argentine steak sandwich.",
     "category": "lunch",
-    "photos": [],
+    "photos": ["ref-lomito"],
     "ask": "un lomito"
+  },
+  {
+    "id": "hamburguesa-simple",
+    "name": "Hamburguesa simple",
+    "es": "Un medallón de carne al pan.",
+    "en": "A burger with a single beef patty.",
+    "category": "lunch",
+    "photos": ["ref-hamburguesa-simple"],
+    "ask": "una hamburguesa simple"
+  },
+  {
+    "id": "hamburguesa-doble",
+    "name": "Hamburguesa doble",
+    "es": "Dos medallones de carne al pan.",
+    "en": "A double burger with two beef patties.",
+    "category": "lunch",
+    "photos": ["ref-hamburguesa-doble"],
+    "ask": "una hamburguesa doble"
   },
   {
     "id": "pancho",
@@ -230,7 +311,7 @@
     "es": "Salchicha en pan de pancho.",
     "en": "A hot dog in a soft bun.",
     "category": "lunch",
-    "photos": [],
+    "photos": ["ref-pancho"],
     "ask": "un pancho"
   },
   {
@@ -239,7 +320,7 @@
     "es": "Una porción para acompañar tu almuerzo.",
     "en": "A side of fries.",
     "category": "lunch",
-    "photos": [],
+    "photos": ["ref-papas-fritas"],
     "ask": "una porción de papas fritas"
   },
   {
@@ -248,7 +329,7 @@
     "es": "Consultá en el mostrador qué lleva la de hoy.",
     "en": "Ask at the counter about today’s salad.",
     "category": "lunch",
-    "photos": [],
+    "photos": ["ref-ensalada"],
     "ask": "una ensalada"
   },
   {
@@ -257,16 +338,16 @@
     "es": "Pan italiano de miga aireada.",
     "en": "Italian flatbread with an airy crumb.",
     "category": "lunch",
-    "photos": [],
+    "photos": ["ref-focaccia"],
     "ask": "focaccia"
   },
   {
     "id": "tarta-jyq",
-    "name": "Tarta de jamón y queso",
+    "name": "Tarta entera de jamón y queso",
     "es": "Tarta salada entera, para compartir.",
     "en": "A whole savoury ham and cheese tart to share.",
     "category": "lunch",
-    "photos": [],
+    "photos": ["ref-tarta-jyq"],
     "ask": "una tarta entera de jamón y queso"
   },
   {
@@ -275,7 +356,7 @@
     "es": "La clásica con queso muzzarella.",
     "en": "Classic mozzarella pizza.",
     "category": "lunch",
-    "photos": [],
+    "photos": ["ref-pizza-muzzarella"],
     "ask": "una pizza de muzzarella"
   },
   {
@@ -284,7 +365,7 @@
     "es": "Nuestra versión de la napolitana argentina.",
     "en": "Our take on Argentina’s napolitana pizza.",
     "category": "lunch",
-    "photos": [],
+    "photos": ["ref-pizza-napolitana"],
     "ask": "una pizza napolitana"
   },
   {
@@ -293,7 +374,7 @@
     "es": "La especial de la casa. Consultá qué lleva.",
     "en": "Our house special. Ask us about the toppings.",
     "category": "lunch",
-    "photos": [],
+    "photos": ["ref-pizza-especial"],
     "ask": "una pizza especial"
   },
   {
@@ -302,7 +383,7 @@
     "es": "Pizza estilo campo. Consultá qué lleva.",
     "en": "Country-style pizza. Ask us about the toppings.",
     "category": "lunch",
-    "photos": [],
+    "photos": ["ref-pizza-de-campo"],
     "ask": "una pizza de campo"
   },
   {
@@ -311,7 +392,7 @@
     "es": "Una medida de espresso.",
     "en": "One shot of espresso.",
     "category": "coffee",
-    "photos": [],
+    "photos": ["ref-cafe-simple"],
     "ask": "un espresso simple"
   },
   {
@@ -320,17 +401,71 @@
     "es": "Dos medidas de espresso en una taza.",
     "en": "Two shots of espresso in one cup.",
     "category": "coffee",
-    "photos": [],
+    "photos": ["ref-cafe-doble"],
     "ask": "un espresso doble"
+  },
+  {
+    "id": "americano",
+    "name": "Americano caliente",
+    "es": "Espresso con agua caliente.",
+    "en": "Espresso topped up with hot water.",
+    "category": "coffee",
+    "photos": ["ref-americano"],
+    "ask": "un americano caliente"
+  },
+  {
+    "id": "cortado",
+    "name": "Cortado",
+    "es": "Espresso con un toque de leche.",
+    "en": "Espresso with a splash of milk.",
+    "category": "coffee",
+    "photos": ["ref-cortado"],
+    "ask": "un cortado"
+  },
+  {
+    "id": "cafe-con-leche",
+    "name": "Café con leche",
+    "es": "Café con leche caliente.",
+    "en": "Coffee with hot milk.",
+    "category": "coffee",
+    "photos": ["ref-cafe-con-leche"],
+    "ask": "un café con leche"
+  },
+  {
+    "id": "lagrima",
+    "name": "Lágrima",
+    "es": "Leche caliente con apenas un toque de café.",
+    "en": "Hot milk with just a splash of coffee.",
+    "category": "coffee",
+    "photos": ["ref-lagrima"],
+    "ask": "una lágrima"
   },
   {
     "id": "capuccino",
     "name": "Capuchino",
-    "es": "Café con leche espumada.",
-    "en": "Cappuccino with milk foam.",
+    "es": "Espresso con leche y una capa de espuma.",
+    "en": "Espresso with steamed milk and a layer of foam.",
     "category": "coffee",
-    "photos": [],
+    "photos": ["ref-capuccino"],
     "ask": "un capuchino"
+  },
+  {
+    "id": "latte",
+    "name": "Latte",
+    "es": "Espresso con abundante leche y poca espuma.",
+    "en": "Espresso with steamed milk and a little foam.",
+    "category": "coffee",
+    "photos": ["ref-latte"],
+    "ask": "un latte"
+  },
+  {
+    "id": "flat-white",
+    "name": "Flat white",
+    "es": "Doble espresso con leche texturizada.",
+    "en": "Double espresso with finely textured milk.",
+    "category": "coffee",
+    "photos": ["ref-flat-white"],
+    "ask": "un flat white"
   },
   {
     "id": "mocaccino",
@@ -338,16 +473,34 @@
     "es": "Espresso con leche y chocolate.",
     "en": "Espresso with milk and chocolate.",
     "category": "coffee",
-    "photos": [],
+    "photos": ["ref-mocaccino"],
     "ask": "un mocaccino"
   },
   {
-    "id": "chocolate",
-    "name": "Chocolate",
-    "es": "Chocolate caliente.",
-    "en": "Hot chocolate.",
+    "id": "latte-saborizado",
+    "name": "Latte saborizado",
+    "es": "De vainilla o dulce de leche.",
+    "en": "A latte with vanilla or dulce de leche.",
     "category": "coffee",
-    "photos": [],
+    "photos": ["ref-latte-saborizado"],
+    "ask": "un latte saborizado"
+  },
+  {
+    "id": "cafe-para-llevar",
+    "name": "Café para llevar",
+    "es": "De expendedora. Elegí la variedad en caja.",
+    "en": "Takeaway coffee from the vending machine. Choose at the counter.",
+    "category": "coffee",
+    "photos": ["ref-cafe-para-llevar"],
+    "ask": "un café de expendedora para llevar"
+  },
+  {
+    "id": "chocolate",
+    "name": "Chocolate clásico",
+    "es": "Chocolate caliente en taza.",
+    "en": "Classic hot chocolate.",
+    "category": "coffee",
+    "photos": ["ref-chocolate"],
     "ask": "un chocolate"
   },
   {
@@ -356,26 +509,8 @@
     "es": "Chocolate caliente suave.",
     "en": "Mild hot chocolate.",
     "category": "coffee",
-    "photos": [],
+    "photos": ["ref-chocolate-suave"],
     "ask": "un chocolate suave"
-  },
-  {
-    "id": "lagrima",
-    "name": "Lágrima",
-    "es": "Leche caliente con apenas un toque de café.",
-    "en": "Hot milk with just a splash of coffee.",
-    "category": "coffee",
-    "photos": [],
-    "ask": "una lágrima"
-  },
-  {
-    "id": "cortado",
-    "name": "Cortado",
-    "es": "Café con un toque de leche.",
-    "en": "Espresso with a splash of milk.",
-    "category": "coffee",
-    "photos": [],
-    "ask": "un cortado"
   },
   {
     "id": "submarino",
@@ -383,7 +518,7 @@
     "es": "Leche caliente con una barra de chocolate para derretir.",
     "en": "Hot milk with a chocolate bar to melt in it.",
     "category": "coffee",
-    "photos": [],
+    "photos": ["ref-submarino"],
     "ask": "un submarino"
   },
   {
@@ -392,16 +527,16 @@
     "es": "Té caliente en taza.",
     "en": "A cup of hot tea.",
     "category": "coffee",
-    "photos": [],
+    "photos": ["ref-te"],
     "ask": "un té"
   },
   {
     "id": "leche",
-    "name": "Leche",
-    "es": "Leche caliente.",
-    "en": "Hot milk.",
+    "name": "Leche caliente",
+    "es": "Una taza de leche caliente.",
+    "en": "A cup of hot milk.",
     "category": "coffee",
-    "photos": [],
+    "photos": ["ref-leche"],
     "ask": "leche caliente"
   },
   {
@@ -410,8 +545,17 @@
     "es": "Agua caliente para el mate.",
     "en": "Hot water for mate, the Argentine herbal drink.",
     "category": "coffee",
-    "photos": [],
+    "photos": ["ref-agua-mate"],
     "ask": "agua caliente para el mate"
+  },
+  {
+    "id": "americano-frio",
+    "name": "Americano frío",
+    "es": "Espresso, agua fría y hielo.",
+    "en": "Iced Americano with espresso, cold water and ice.",
+    "category": "cold",
+    "photos": ["ref-americano-frio"],
+    "ask": "un americano frío"
   },
   {
     "id": "naranja",
@@ -419,7 +563,7 @@
     "es": "Jugo de naranja · 1 L.",
     "en": "Orange juice · 1 L.",
     "category": "cold",
-    "photos": [],
+    "photos": ["ref-naranja"],
     "ask": "un jugo de naranja de un litro"
   },
   {
@@ -428,7 +572,7 @@
     "es": "Jugo de manzana · 1 L.",
     "en": "Apple juice · 1 L.",
     "category": "cold",
-    "photos": [],
+    "photos": ["ref-manzana"],
     "ask": "un jugo de manzana de un litro"
   },
   {
@@ -437,7 +581,7 @@
     "es": "Jugo de varias frutas · 1 L.",
     "en": "Mixed fruit juice · 1 L.",
     "category": "cold",
-    "photos": [],
+    "photos": ["ref-multifrutal"],
     "ask": "un jugo multifrutal de un litro"
   }
 ]

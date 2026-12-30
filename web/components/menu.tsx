@@ -9,7 +9,7 @@ import {
 } from "react";
 import Image from "next/image";
 import { ArrowLeft, Bookmark, ChevronRight, LayoutGrid, List, Search, X } from "lucide-react";
-import { menuThumbnail, type Lang } from "@/lib/site";
+import { isReference, menuThumbnail, type Lang } from "@/lib/site";
 import products from "@/lib/menu.json";
 
 import { useSearchParams } from "next/navigation";
@@ -131,6 +131,12 @@ function Detail({
             <strong className="block">{es ? "En la foto" : "Pictured"} · {choiceLabel(option, lang)}</strong>
           )}
           {product[lang]}
+          {isReference(photo) && (
+            <small className="reference-caption">
+              {es ? "Imagen ilustrativa generada con IA. La presentación puede variar."
+                : "AI-generated illustration. Actual presentation may vary."}
+            </small>
+          )}
         </p>
       )}
       <p className="order-line">
@@ -334,7 +340,14 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
             />
           )}
           <span>
-            <span className="item-name">{p.name}</span>
+            <span className="item-name">
+              {p.name}
+              {isReference(p.photos[0]) && (
+                <span className="reference-mark" aria-label={es ? "Imagen generada con IA" : "AI-generated image"}>
+                  {es ? "IA" : "AI"}
+                </span>
+              )}
+            </span>
             <span className="item-description">{p[lang]}</span>
           </span>
           {!p.photos.length && <ChevronRight size={15} />}

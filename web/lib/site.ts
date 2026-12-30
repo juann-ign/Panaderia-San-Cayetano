@@ -1,6 +1,7 @@
 export const languages = ["es", "en"] as const;
 export type Lang = (typeof languages)[number];
 export type Route = { params: Promise<{ lang: string }> };
+export const isReference = (photo?: string) => photo?.startsWith("ref-") ?? false;
 export const menuThumbnail = (photo: string) =>
   (process.env.NEXT_PUBLIC_MENU_THUMBS || "/menu/") + photo + ".webp";
 export const categories = {
