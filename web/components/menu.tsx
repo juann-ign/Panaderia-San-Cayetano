@@ -10,23 +10,13 @@ import {
 import Image from "next/image";
 import { ArrowLeft, Bookmark, ChevronRight, LayoutGrid, List, Search, X } from "lucide-react";
 import { isReference, menuThumbnail, type Lang } from "@/lib/site";
-import products from "@/lib/menu.json";
+import { categoryMenu, featuredMenu } from "@/lib/menu-order";
 
 import { useSearchParams } from "next/navigation";
 import { SavedList } from "./saved-list";
 import { useSelection } from "./use-selection";
 import { menuQuery, menuState, type MenuLocation } from "@/lib/menu-route";
 import { choiceLabel, makeLine, matches, photoOption, toggleLine, type Product } from "@/lib/selection";
-
-const featured = [
-  "medialunas", "pasta-frola", "chipa", "alfajor-chico",
-  "canoncitos", "facturas", "pizzetas", "profiterol",
-  "galletas", "tarta-dulce-de-leche", "bizcochos", "tartas",
-  "alfajor-grande", "torta-frita", "palitos-azucarados",
-];
-const rank = (p: Product) =>
-  featured.includes(p.id) ? featured.indexOf(p.id) : featured.length;
-const sorted = [...products].sort((a, b) => rank(a) - rank(b));
 
 function Detail({
   product,
@@ -131,12 +121,6 @@ function Detail({
             <strong className="block">{es ? "En la foto" : "Pictured"} · {choiceLabel(option, lang)}</strong>
           )}
           {product[lang]}
-          {isReference(photo) && (
-            <small className="reference-caption">
-              {es ? "Imagen ilustrativa generada con IA. La presentación puede variar."
-                : "AI-generated illustration. Actual presentation may vary."}
-            </small>
-          )}
         </p>
       )}
       <p className="order-line">
@@ -264,7 +248,7 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
     ["coffee", es ? "Cafetería" : "Hot drinks"],
     ["cold", es ? "Frías" : "Cold drinks"],
   ];
-  const results = sorted.filter((p) => matches(p, query));
+  const results = (category === "all" ? featuredMenu : categoryMenu).filter((p) => matches(p, query));
   const rows = category === "all" ? results : results.filter((p) => category === p.category);
   const pictured = compact ? [] : rows.filter((p) => p.photos.length);
   const plain = compact ? rows : rows.filter((p) => !p.photos.length);
@@ -340,14 +324,7 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
             />
           )}
           <span>
-            <span className="item-name">
-              {p.name}
-              {isReference(p.photos[0]) && (
-                <span className="reference-mark" aria-label={es ? "Imagen generada con IA" : "AI-generated image"}>
-                  {es ? "IA" : "AI"}
-                </span>
-              )}
-            </span>
+            <span className="item-name">{p.name}</span>
             <span className="item-description">{p[lang]}</span>
           </span>
           {!p.photos.length && <ChevronRight size={15} />}
@@ -508,6 +485,12 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
           </div>
         ))}
       </div>
+      {rows.some(p => p.photos.some(isReference)) && (
+        <p className="mt-5 mb-2 text-center text-xs text-[#70513b]">
+          {es ? "Algunas imágenes son ilustrativas. La presentación puede variar."
+            : "Some images are illustrative. Presentation may vary."}
+        </p>
+      )}
     </div>
   );
 }

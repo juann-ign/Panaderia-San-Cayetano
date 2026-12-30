@@ -44,8 +44,13 @@ async function check(browser, width) {
   };
   try {
     await page.goto("http://127.0.0.1:4173/en/menu/");
+    const firstItems = () => page.locator(".item-trigger").evaluateAll(nodes => nodes.slice(0, 4).map(n => n.id));
+    const opening = ["open-medialunas", "open-capuccino", "open-pasta-frola", "open-chipa"];
+    assert.deepEqual(await firstItems(), opening);
+    assert.equal(await page.locator(".reference-mark").count(), 0);
     await tap("Compact list");
     await button("Grid view").waitFor();
+    assert.deepEqual(await firstItems(), opening);
     await page.locator(".menu-line #open-chipa").tap();
     await page.locator("#detail-chipa").waitFor();
     assert.match(page.url(), /layout=list/);
@@ -172,17 +177,16 @@ async function check(browser, width) {
     await page.locator("#open-hamburguesa-doble").tap();
     const burger = page.locator("#detail-hamburguesa-doble");
     await burger.locator("img").evaluate(img => img.decode());
-    if (await burger.locator('img[src*="/ref-"]').count()) {
-      assert.match(await burger.innerText(), /generada con IA/);
-    }
+    assert.doesNotMatch(await burger.innerText(), /generada con IA/);
+    assert.equal(await page.locator(".reference-mark, .reference-caption").count(), 0);
     await fits();
     await tap("Volver a la lista");
     await page.goto("http://127.0.0.1:4173/en/menu/?category=coffee");
     await page.locator("#open-latte-saborizado").tap();
     const latte = page.locator("#detail-latte-saborizado");
-    if (await latte.locator('img[src*="/ref-"]').count()) {
-      assert.match(await latte.innerText(), /AI-generated/);
-    }
+    await latte.waitFor();
+    assert.doesNotMatch(await latte.innerText(), /AI-generated/);
+    assert.equal(await page.locator(".reference-mark, .reference-caption").count(), 0);
     await latte.getByRole("button", { name: "Save Latte saborizado", exact: true }).tap();
     await tap("Saved 4");
     await page.getByRole("combobox", { name: /Choose option for Latte saborizado/ }).selectOption("vainilla");
