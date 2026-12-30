@@ -2,8 +2,8 @@
   {
     "id": "medialunas",
     "name": "Medialunas",
-    "es": "Masa suave de manteca con un toque dulce.",
-    "en": "Soft, sweet Argentine crescent pastries.",
+    "es": "Medialunas dulces o saladas.",
+    "en": "Sweet or savoury Argentine crescent rolls.",
     "category": "sweet",
     "photos": ["medialuna"],
     "ask": "una medialuna"
@@ -106,15 +106,6 @@
     "category": "sweet",
     "photos": ["canoncito"],
     "ask": "un cañoncito"
-  },
-  {
-    "id": "croissant-xl",
-    "name": "Croissant XL rellena",
-    "es": "De chocolate o de jamón y queso.",
-    "en": "An extra-large croissant with chocolate or ham and cheese.",
-    "category": "sweet",
-    "photos": [],
-    "ask": "una croissant XL rellena"
   },
   {
     "id": "galletas",
@@ -316,21 +307,21 @@
   },
   {
     "id": "cafe-simple",
-    "name": "Café simple",
-    "es": "Una medida de café espresso.",
+    "name": "Espresso simple",
+    "es": "Una medida de espresso.",
     "en": "One shot of espresso.",
     "category": "coffee",
     "photos": [],
-    "ask": "un café simple"
+    "ask": "un espresso simple"
   },
   {
     "id": "cafe-doble",
-    "name": "Café doble",
+    "name": "Espresso doble",
     "es": "Dos medidas de espresso en una taza.",
     "en": "Two shots of espresso in one cup.",
     "category": "coffee",
     "photos": [],
-    "ask": "un café doble"
+    "ask": "un espresso doble"
   },
   {
     "id": "capuccino",
@@ -344,8 +335,8 @@
   {
     "id": "mocaccino",
     "name": "Mocaccino",
-    "es": "Café con chocolate.",
-    "en": "Mocha coffee with chocolate.",
+    "es": "Espresso con leche y chocolate.",
+    "en": "Espresso with milk and chocolate.",
     "category": "coffee",
     "photos": [],
     "ask": "un mocaccino"
@@ -425,28 +416,28 @@
   {
     "id": "naranja",
     "name": "Jugo de naranja",
-    "es": "Jugo de naranja · 200 ml o 1 L.",
-    "en": "Orange juice · 200 ml or 1 L.",
+    "es": "Jugo de naranja · 1 L.",
+    "en": "Orange juice · 1 L.",
     "category": "cold",
     "photos": [],
-    "ask": "un jugo de naranja"
+    "ask": "un jugo de naranja de un litro"
   },
   {
     "id": "manzana",
     "name": "Jugo de manzana",
-    "es": "Jugo de manzana · 200 ml o 1 L.",
-    "en": "Apple juice · 200 ml or 1 L.",
+    "es": "Jugo de manzana · 1 L.",
+    "en": "Apple juice · 1 L.",
     "category": "cold",
     "photos": [],
-    "ask": "un jugo de manzana"
+    "ask": "un jugo de manzana de un litro"
   },
   {
     "id": "multifrutal",
     "name": "Jugo multifrutal",
-    "es": "Jugo de varias frutas · 200 ml o 1 L.",
-    "en": "Mixed fruit juice · 200 ml or 1 L.",
+    "es": "Jugo de varias frutas · 1 L.",
+    "en": "Mixed fruit juice · 1 L.",
     "category": "cold",
     "photos": [],
-    "ask": "un jugo multifrutal"
+    "ask": "un jugo multifrutal de un litro"
   }
 ]

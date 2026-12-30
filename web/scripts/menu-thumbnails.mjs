@@ -1,9 +1,11 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import products from "../lib/menu.json" with { type: "json" };
 
 // In a static export there is no Next.js image server to resize the originals.
 if (process.env.SC_STATIC_PREVIEW === "1") {
   const { default: sharp } = await import("sharp");
+  await copyFile("scripts/not-found.html", "out/404.html");
+  await copyFile("scripts/not-found.html", "out/404/index.html");
   await writeFile("out/index.html", `<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,follow"><title>San Cayetano</title>

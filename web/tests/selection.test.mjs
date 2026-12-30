@@ -80,7 +80,7 @@ test("the white chocolate tart photo belongs only to that topping", () => {
   assert.ok(!productFor("lemon-pie").photos.includes("dulce-blanco"));
 });
 
-test("choice labels and juice sizes work in both languages", () => {
+test("choice labels work in both languages and juices have one format", () => {
   for (const p of products) {
     for (const option of choicesFor(p.id)) {
       assert.ok(choiceLabel(option, "es"));
@@ -88,16 +88,23 @@ test("choice labels and juice sizes work in both languages", () => {
     }
   }
   for (const id of ["naranja", "manzana", "multifrutal"]) {
-    assert.deepEqual(choicesFor(id).map((key) => choiceLabel(key, "en")), ["200 ml", "1 L"]);
+    assert.deepEqual(choicesFor(id).map((key) => choiceLabel(key, "en")), ["1 L"]);
+    assert.equal(makeLine(id).option, "grande");
   }
   assert.deepEqual(choicesFor("pasta-frola"), ["membrillo", "batata"]);
 });
 
-test("two juice sizes coexist after changing a quantity", () => {
-  const small = makeLine("naranja", "chico");
-  const large = makeLine("naranja", "grande");
-  const next = changeLine({ lines: [small, large], service: "here" }, small, { ...small, quantity: 2 });
-  assert.deepEqual(next.lines.map((l) => [l.option, l.quantity]), [["chico", 2], ["grande", 1]]);
+test("discontinued items and sizes are removed without converting them to a new order", () => {
+  const keep = makeLine("naranja", "grande", 2);
+  const old = [{id: "naranja", option: "chico", quantity: 5}, {id: "croissant-xl"}, keep];
+  assert.deepEqual(restoreSelection(old).lines, [keep]);
+});
+
+test("sweet and savoury medialunas coexist after changing a quantity", () => {
+  const sweet = makeLine("medialunas", "dulce");
+  const savoury = makeLine("medialunas", "salada");
+  const next = changeLine({ lines: [sweet, savoury], service: "here" }, sweet, { ...sweet, quantity: 2 });
+  assert.deepEqual(next.lines.map((l) => [l.option, l.quantity]), [["dulce", 2], ["salada", 1]]);
 });
 
 test("search accepts accents, English names, reordered words and local abbreviations", () => {

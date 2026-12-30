@@ -100,7 +100,8 @@ export function SavedList({ lang, selection, update, counter, back, show }: Prop
                           <button className="remove-saved" aria-label={(es ? "Quitar " : "Remove ") + name}
                             onClick={() => update(changeLine(selection, line))}><X size={18} /></button>
                         </div>
-                        {choices.length > 0 && (
+                        {choices.length === 1 && <small>{choiceLabel(choices[0], lang)}</small>}
+                        {choices.length > 1 && (
                           <select value={option}
                             aria-label={(es ? "Elegir opción para " : "Choose option for ") + name}
                             onChange={(e) => update(changeLine(selection, line, makeLine(id, e.target.value, quantity)))}>

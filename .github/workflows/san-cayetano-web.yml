@@ -25,10 +25,10 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npm run check
-      - name: Check static mobile preview
-        run: npm run build
+      - name: Check static production export
+        run: npm run build:pages
         env:
-          SC_STATIC_PREVIEW: '1'
+          SITE_URL: https://test.invalid
       - name: Test the counter flow on mobile WebKit
         run: |
           npm install --ignore-scripts --no-save --prefix "$RUNNER_TEMP/sc-browser" playwright@1.58.2

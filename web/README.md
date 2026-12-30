@@ -37,7 +37,7 @@ En el [menú en inglés](http://localhost:3000/en/menu), abrí Alfajor chico y g
 
 La selección queda en el navegador del visitante. Se recuperan los marcadores de la versión anterior. Si el navegador bloquea el almacenamiento, se avisa que la selección es temporal. La lista sirve para mostrarla en persona, sin precios ni envío de pedidos. Los enlaces de las fichas solo conservan la categoría, el producto, la foto y la vista.
 
-Las variedades, los tamaños y los productos cuya cantidad se acuerda en el mostrador se mantienen en `lib/selection.ts`. Revisá esos datos junto con la carta cuando cambie la oferta. Para guardar dos tamaños del mismo jugo, elegí primero un tamaño y tocá Add another option.
+Las variedades, los tamaños y los productos cuya cantidad se acuerda en el mostrador se mantienen en `lib/selection.ts`. Revisá esos datos junto con la carta cuando cambie la oferta. Para guardar medialunas dulces y saladas, elegí primero una variedad y tocá Otra opción.
 
 ## Catálogo para ventas y control de fotos
 
@@ -73,3 +73,25 @@ En Bash ejecutá `SC_STATIC_PREVIEW=1 npm run build` dentro de `web/`. El result
 ## Dominio público
 
 Dejá `SITE_URL` sin definir en las vistas previas. Las páginas llevan `noindex` y se desactiva el rastreo. Esto no sustituye los controles de acceso privados. Solo en producción, configurá `SITE_URL` antes de compilar con el origen HTTPS definitivo sin ruta, parámetros ni fragmentos. Comprobá que `/robots.txt` apunte a `/sitemap.xml`, que el mapa incluya las cuatro páginas y que el enlace canónico y la vista previa de cada menú usen ese dominio.
+
+## Cómo publicar la web en Cloudflare Pages
+
+1. En Workers & Pages, creá un proyecto de Pages e importá el repositorio de GitHub. Autorizá solo este repositorio. Elegí un nombre libre para el subdominio y comprobá el nombre final asignado.
+2. Esta versión está en `feat/web-v2`. Elegí como producción la rama que quieras publicar una vez revisada. Si integrás la versión en otra rama, verificá que incluya `web/` y actualizá también el filtro de ramas del flujo de GitHub.
+3. Usá la siguiente configuración para que el alojamiento genere las miniaturas y valide el resultado.
+
+| Opción | Valor |
+| --- | --- |
+| Framework | Next.js (Static HTML Export) o sin preset si configurás los campos a mano |
+| Directorio raíz | `web` |
+| Comando | `npm run build:pages` |
+| Directorio de salida | `out` |
+| Node | 24, fijado en `.node-version` |
+| Variable de producción | `SITE_URL` con la URL HTTPS definitiva |
+
+4. Desactivá las vistas previas de otras ramas si no querés exponer borradores. El subdominio de Pages es público de manera predeterminada. Si asignás `SITE_URL` después de la primera compilación, volvé a desplegar.
+5. Comprobá en un teléfono las rutas `/en/`, `/es/`, `/en/menu/`, `/es/menu/`, la redirección desde `/`, una URL inexistente, Google Maps y el botón de reseñas. Para Google Business Profile usá el dominio estable de producción.
+
+El comando revisa los enlaces internos, fotos, miniaturas, fichas, metadatos, límites de archivos y la ausencia de material interno en la exportación. Solo se publica `web/out/`. Dejá la caja, las credenciales, los datos de ventas y las copias de seguridad en el entorno privado de gestión.
+
+Referencias de Cloudflare para [Next.js estático](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/), [configuración de compilación](https://developers.cloudflare.com/pages/configuration/build-configuration/), [ramas](https://developers.cloudflare.com/pages/configuration/branch-build-controls/) y [límites](https://developers.cloudflare.com/pages/platform/limits/).

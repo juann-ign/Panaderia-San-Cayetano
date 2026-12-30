@@ -66,6 +66,7 @@ async function check(browser, width) {
     await tap("Save Alfajor chico White coating");
     await tap("Saved 3");
     await tap("One more Medialunas");
+    await page.getByRole("combobox", { name: /Choose option for Medialunas/ }).selectOption("salada");
     await tap("Take away");
     await fits();
     await tap("Show in Spanish");
@@ -73,6 +74,7 @@ async function check(browser, width) {
     await ticket.waitFor();
     assert.equal(await ticket.getAttribute("lang"), "es");
     assert.match(await ticket.innerText(), /Para llevar/);
+    assert.match(await ticket.innerText(), /Salada/);
     assert.match(await ticket.innerText(), /2 ×/);
     assert.match(await ticket.innerText(), /Baño blanco/);
     assert.match(await ticket.innerText(), /Chocolate/);
@@ -166,6 +168,11 @@ async function check(browser, width) {
     await page.locator(".lunch-link").tap();
     await page.locator("#open-pizza-muzzarella").waitFor();
     assert.equal(await button("Almuerzo").getAttribute("aria-pressed"), "true");
+    await fits();
+    const missing = await page.goto("http://127.0.0.1:4173/404.html");
+    assert.ok(missing.ok());
+    await page.getByRole("link", { name: "View menu" }).tap();
+    await page.locator("#open-medialunas").waitFor();
     await fits();
     assert.deepEqual(errors, []);
     console.log("Mobile smoke passed in WebKit at " + width + "px");

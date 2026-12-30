@@ -1,20 +1,25 @@
-# 🥐 Panadería San Cayetano — Sitio Web Oficial
+# Panadería San Cayetano · Gobernador Gregores
 
-<div align="center">
+La versión actual de esta rama está en [web/](web/). Incluye la portada y el menú en español e inglés, horarios en hora local, indicaciones, reseñas y una lista para mostrar en el mostrador. El visitante puede elegir productos sin enviar pedidos ni registrar una cuenta.
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![Hostinger](https://img.shields.io/badge/Hostinger-673DE6?style=for-the-badge&logo=hostinger&logoColor=white)
+## Desarrollo local
 
-**Sitio web desarrollado de punta a punta para una panadería artesanal ubicada en Gobernador Gregores, Santa Cruz, Argentina.**
+Con Node.js 24, desde esta rama ejecutá estos comandos.
 
-[🌐 Ver sitio en vivo](https://www.panaderiasancayetano.com) · [📸 Capturas](#capturas)
+```sh
+cd web
+npm ci
+npm run dev
+```
 
-</div>
+Abrí [la portada](http://localhost:3000/es) o [el menú](http://localhost:3000/en/menu). Para validar el proyecto usá `npm run check`. Para preparar el sitio estático usá `npm run build:pages`.
 
----
+[Guía de contenido, pruebas y publicación](web/README.md) · [Catálogo](web/lib/menu.json)
+
+La raíz conserva los archivos HTML, CSS, JavaScript y PHP del sitio anterior. Publicá únicamente el contenido de `web/out/` para la versión estática.
+
+<details>
+<summary>Documentación histórica del sitio anterior</summary>
 
 ## 📖 Descripción
 
@@ -174,27 +179,7 @@ panaderia-san-cayetano/
 
 ---
 
-## 🚀 Próximas funcionalidades (roadmap)
-
-Este proyecto está en expansión activa hacia una aplicación web completa:
-
-- [ ] **Sistema de pedidos anticipados** — los clientes eligen productos, cantidad y horario de retiro
-- [ ] **Panel de administración** — el local gestiona capacidad de producción diaria por producto
-- [ ] **Notificaciones por WhatsApp** — integración con Twilio o WhatsApp Business API
-- [ ] **Mapa de calor de demanda** — análisis de productos más pedidos por día y estación
-- [ ] **Reseñas reales** — integración con Google Places API para mostrar reseñas auténticas
-
-**Stack planificado para la v2:**
-
-```
-Frontend:  React + Vite + Tailwind CSS
-Backend:   FastAPI (Python)
-Base de datos: PostgreSQL
-Auth:      JWT
-Deploy:    Vercel (frontend) + Railway (backend)
-```
-
----
+</details>
 
 ## 👤 Autor
 

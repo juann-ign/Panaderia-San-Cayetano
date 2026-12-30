@@ -21,16 +21,18 @@ const choices: Record<string, Choice> = {
   queso: { es: "Solo queso", en: "Cheese only" },
   pepas: { es: "Pepas de membrillo", en: "Quince cookies" },
   marmoladas: { es: "Marmoladas", en: "Marbled cookies" },
-  chico: { es: "200 ml", en: "200 ml" },
+  dulce: { es: "Dulce", en: "Sweet" },
+  salada: { es: "Salada", en: "Savoury" },
   grande: { es: "1 L", en: "1 L" },
 };
-const sizes = ["chico", "grande"];
+const juiceIds = new Set(["naranja", "manzana", "multifrutal"]);
+const sizes = ["grande"];
 const options: Record<string, string[]> = {
+  medialunas: ["dulce", "salada"],
   "alfajor-chico": ["maicena", "chocolate", "blanco", "frutas"],
   "alfajor-grande": ["maicena", "chocolate", "frutas"],
   "pasta-frola": ["membrillo", "batata"],
   "tarta-dulce-de-leche": ["dulce-blanco", "dulce-negro"],
-  "croissant-xl": ["chocolate", "jyq"],
   tartas: ["coco", "chocolate", "membrillo", "batata", "secos"],
   tostado: ["jyq", "queso"],
   galletas: ["chocolate", "pepas", "marmoladas"],
@@ -58,9 +60,10 @@ export function photoFor(product: Product, option: string) {
 }
 
 export function makeLine(id: string, option = "", quantity = 1): Line {
+  const available = choicesFor(id);
   return {
     id,
-    option: choicesFor(id).includes(option) ? option : "",
+    option: available.length === 1 ? available[0] : available.includes(option) ? option : "",
     quantity: canCount(id) && Number.isSafeInteger(quantity)
       ? Math.max(1, Math.min(99, quantity)) : 1,
   };
@@ -77,6 +80,8 @@ export function restoreSelection(raw: unknown): Selection {
     for (const item of items) {
       const data = typeof item === "string" ? { id: item } : item;
       if (!data || !productFor(data.id)) continue;
+      // A discontinued 200 ml juice must never turn into a litre on someone's list.
+      if (data.option === "chico" && juiceIds.has(data.id)) continue;
       const line = makeLine(data.id, data.option, data.quantity);
       if (!lines.some((existing) => lineKey(existing) === lineKey(line))) lines.push(line);
     }
@@ -116,7 +121,6 @@ const aliases: Record<string, string> = {
   capuccino: "capuccino cappuccino capuchino",
   tostado: "grilled cheese sandwich tostados jyq",
   sacramento: "ham and cheese croissant jyq",
-  "croissant-xl": "jyq",
   chipa: "chipas cheese bread",
   "tarta-jyq": "jyq",
   "papas-fritas": "chips french fries",
