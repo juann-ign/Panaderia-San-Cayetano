@@ -28,7 +28,7 @@ export async function checkExport(dir, origin) {
   else assert.ok(robots.includes("Disallow: /"));
   assert.equal((sitemap.match(/<loc>/g) ?? []).length, origin ? 4 : 0);
   for (const lang of languages) {
-    assert.ok((await read("404.html")).includes('href="/' + lang + '/menu/"'));
+    assert.ok((await read("404.html")).includes('href="/' + lang + '/catalogo/"'));
     for (const menu of [false, true]) {
       const path = lang + (menu ? "/menu/" : "/");
       const html = await read(path + "index.html");
@@ -44,8 +44,13 @@ export async function checkExport(dir, origin) {
         const entry = !target || target.endsWith("/") ? target + "index.html" : target;
         assert.ok(files.has(entry), path + " → " + link);
       }
-      if (menu) for (const product of products) {
-        assert.ok(html.includes('id="open-' + product.id + '"'), product.id);
+      if (!menu) continue;
+      assert.ok(html.includes('data-salon'), "Falta la carta en " + path);
+      assert.ok(html.includes('href="/' + lang + '/catalogo/"'));
+      assert.ok(html.includes("writereview?placeid="));
+      const catalog = await read(lang + "/catalogo/index.html");
+      for (const product of products) {
+        assert.ok(catalog.includes('id="open-' + product.id + '"'), product.id);
         for (const photo of product.photos) {
           assert.ok(files.has("menu/" + photo + ".webp"), photo);
           assert.ok(files.has("menu/thumbs/" + photo + ".webp"), photo);

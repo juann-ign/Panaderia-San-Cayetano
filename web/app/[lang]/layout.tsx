@@ -43,8 +43,11 @@ export default async function Layout({
                 Santa Cruz, Patagonia Argentina
               </p>
             </div>
-            <Link href={"/" + lang + "/menu"}>
+            <Link href={"/" + lang + "/catalogo"}>
               {lang === "es" ? "Menú" : "Menu"}
+            </Link>
+            <Link href={"/" + lang + "/menu"}>
+              {lang === "es" ? "Carta de salón" : "Café menu"}
             </Link>
             <a href={bakery.directions}>
               {lang === "es" ? "Cómo llegar" : "Directions"} ↗

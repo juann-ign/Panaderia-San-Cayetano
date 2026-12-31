@@ -47,7 +47,7 @@ export default async function Home({ params }: Route) {
   const { lang } = await params;
   if (lang !== "es" && lang !== "en") notFound();
   const es = lang === "es";
-  const menu = "/" + lang + "/menu";
+  const menu = "/" + lang + "/catalogo";
   const structuredData = origin ? {
     ...schema,
     url: pageUrls(origin, false)[lang],

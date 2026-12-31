@@ -87,7 +87,8 @@ export function Header({ lang }: { lang: Lang }) {
         >
           {[
             [base, es ? "Inicio" : "Home"],
-            [base + "/menu", es ? "Menú" : "Menu"],
+            [base + "/catalogo", es ? "Menú" : "Menu"],
+            [base + "/menu", es ? "Carta de salón" : "Café menu"],
             [base + "#visit", es ? "Horarios y ubicación" : "Hours & location"],
             [base + "#story", es ? "Historia" : "Our story"],
             [base + "#review", es ? "Reseñas" : "Reviews"],
@@ -102,16 +103,16 @@ export function Header({ lang }: { lang: Lang }) {
             </Link>
           ))}
         </nav>
-        {current !== base + "/menu" && (
+        {current !== base + "/catalogo" && (
           <Link
             className="quick-menu lg:hidden"
-            href={base + "/menu"}
+            href={base + "/catalogo"}
             onClick={close}
           >
             {es ? "Menú" : "Menu"}
           </Link>
         )}
-        {current === base + "/menu" ? (
+        {current === base + "/catalogo" ? (
           <Suspense fallback={<LanguageLinks {...links} />}>
             <MenuLanguages {...links} />
           </Suspense>

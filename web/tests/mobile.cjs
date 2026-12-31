@@ -43,7 +43,17 @@ async function check(browser, width) {
     await fits();
   };
   try {
-    await page.goto("http://127.0.0.1:4173/en/menu/");
+    await page.goto("http://127.0.0.1:4173/es/menu/");
+    await page.locator("[data-salon]").waitFor();
+    assert.ok(await page.getByText("Espresso simple", { exact: true }).isVisible());
+    assert.match(await page.locator("[data-salon] .price").first().innerText(), /\$[\d.]+/);
+    await fits();
+    await search.fill("budin");
+    await page.getByText("Porción de budín", { exact: true }).waitFor();
+    await search.clear();
+    await page.getByRole("link", { name: "English", exact: true }).tap();
+    await page.getByRole("link", { name: "Photo menu", exact: true }).tap();
+    await page.locator("#open-medialunas").waitFor();
     const firstItems = () => page.locator(".item-trigger").evaluateAll(nodes => nodes.slice(0, 4).map(n => n.id));
     const opening = ["open-medialunas", "open-capuccino", "open-pasta-frola", "open-chipa"];
     assert.deepEqual(await firstItems(), opening);
@@ -89,7 +99,7 @@ async function check(browser, width) {
     await button("Remove Alfajor chico White coating").waitFor();
     await page.getByRole("link", { name: "Español", exact: true }).tap();
     await button("Quitar Alfajor chico Baño blanco").waitFor();
-    await page.waitForURL(/\/es\/menu\//, { waitUntil: "domcontentloaded" });
+    await page.waitForURL(/\/es\/catalogo\//, { waitUntil: "domcontentloaded" });
     await page.waitForLoadState("networkidle");
     await page.reload({ waitUntil: "domcontentloaded" });
     await button("Quitar Alfajor chico Baño blanco").waitFor();

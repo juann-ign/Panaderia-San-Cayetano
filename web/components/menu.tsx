@@ -440,22 +440,24 @@ export function Menu({ lang, route = landing }: { lang: Lang; route?: MenuLocati
         </div>
       </div>
       {!searching && (
+        <div className="-mt-3 mb-2 flex min-h-11 flex-wrap items-center justify-between gap-x-2 text-xs sm:text-sm">
+        <a className="inline-flex min-h-11 items-center font-display underline underline-offset-4" href={`/${lang}/menu/`}>
+          {es ? "Carta con precios" : "Café menu & prices"}
+        </a>
         <a
           href={bakery.review}
           target="_blank"
           rel="noopener noreferrer"
-          className="-mt-3 mb-2 flex min-h-11 flex-wrap items-center justify-center gap-x-2 text-[0.8rem] sm:text-sm"
+          className="inline-flex min-h-11 items-center gap-1"
         >
-          <span className="hidden items-center gap-1.5 font-medium text-[#675547] min-[375px]:flex">
-            <MessageCircleHeart size={17} aria-hidden="true" />
-            {es ? "¿Cómo estuvo todo?" : "How was your visit?"}
-          </span>
+          <MessageCircleHeart size={17} aria-hidden="true" />
           <span className="inline-flex items-center gap-0.5 underline underline-offset-4">
             {es ? "Dejá tu reseña en Google" : "Review us on Google"}
             <ArrowUpRight size={15} aria-hidden="true" />
           </span>
           <span className="sr-only">{es ? " (abre otra pestaña)" : " (opens in a new tab)"}</span>
         </a>
+        </div>
       )}
       {warning}
       {searching && (

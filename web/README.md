@@ -16,13 +16,15 @@ npm ci
 npm run dev
 ```
 
-Abrí [la portada en inglés](http://localhost:3000/en) o [en español](http://localhost:3000/es). El menú está en [inglés](http://localhost:3000/en/menu) y [español](http://localhost:3000/es/menu). La raíz redirige a inglés. No hacen falta claves, archivos de entorno ni base de datos.
+Abrí [la portada en inglés](http://localhost:3000/en) o [en español](http://localhost:3000/es). La carta de salón está en [inglés](http://localhost:3000/en/menu) y [español](http://localhost:3000/es/menu). La raíz redirige a inglés. No hacen falta claves, archivos de entorno ni base de datos.
 
 Para probarlo en un celular de la misma red de confianza, usá la dirección de red que muestra Next al iniciar el servidor. En el teléfono, localhost apunta al propio teléfono.
 
 ## Cambios de contenido
 
 - En `lib/galleries.ts`, ordená las fotos de portada (`hero`) y del álbum familiar (`story`). Subí copias WebP a `public/gallery/` y actualizá la ruta, el encuadre `focus` (horizontal y vertical), el texto alternativo en inglés y español y los epígrafes del álbum. Solo la primera foto de portada se precarga. Para las nuevas tomas conviene dejar aire a la derecha en portada, donde aparece el título en escritorio. Comprobá el recorte en ambas vistas.
+- El QR de las mesas apunta a `/es/menu/`. Conservá esa dirección. Los precios en pesos enteros y las descripciones de la carta salen de `lib/salon.json`. Usá `prices: []` para Consultar y los valores chico y grande en ese orden para el café para llevar. Los cambios en Drive requieren actualizar este archivo y volver a desplegar.
+- Las fotos y los favoritos están en `/es/catalogo/` y `/en/catalogo/`. Los enlaces anteriores al menú con filtros, productos o guardados se abren en el catálogo.
 - En `lib/menu.json`, mantené el identificador de cada producto al editarlo. Lo usan los favoritos y los enlaces desde el inicio. Cada ficha lleva nombre en español, descripciones en ambos idiomas, categoría y una lista de fotos. Las categorías están en `lib/site.ts`.
 - Para cambiar el orden de la web editá `lib/menu-order.ts`. `highlights` define los primeros pares de Todo y `picks` los destacados de cada categoría. Los demás mantienen su orden dentro de la categoría. Esto no cambia los códigos ni el orden de exportación.
 - Cada ficha tiene al menos una imagen. Las que comienzan con `ref-` son ilustraciones temporales generadas con IA. Si hay imágenes ilustrativas en los resultados, se muestra una sola aclaración al pie del menú en el idioma elegido. El catálogo indica su origen en `origen_foto` y la guía privada sigue marcándolas como pendientes.
@@ -35,7 +37,7 @@ Para probarlo en un celular de la misma red de confianza, usá la dirección de 
 
 En el menú, el botón al lado de Guardados alterna entre cuadrícula y lista compacta. Probá `/es/menu?category=lunch&layout=list` y cambiá de idioma con una ficha abierta. Si una búsqueda solo tiene resultados en otra categoría, podés verlos sin volver a escribir.
 
-En el [menú en inglés](http://localhost:3000/en/menu), abrí Alfajor chico y guardá dos variedades desde sus fotos. Entrá en Saved, ajustá cantidades, elegí Take away y tocá Show in Spanish. Usá Edit list para volver y modificá una cantidad. Recargá y comprobá que se conserve. Alterná ES y EN desde una foto y probá volver con el navegador.
+En el [catálogo en inglés](http://localhost:3000/en/catalogo), abrí Alfajor chico y guardá dos variedades desde sus fotos. Entrá en Saved, ajustá cantidades, elegí Take away y tocá Show in Spanish. Usá Edit list para volver y modificá una cantidad. Recargá y comprobá que se conserve. Alterná ES y EN desde una foto y probá volver con el navegador.
 
 La selección queda en el navegador del visitante. Se recuperan los marcadores de la versión anterior. Si el navegador bloquea el almacenamiento, se avisa que la selección es temporal. La lista sirve para mostrarla en persona, sin precios ni envío de pedidos. Los enlaces de las fichas solo conservan la categoría, el producto, la foto y la vista.
 

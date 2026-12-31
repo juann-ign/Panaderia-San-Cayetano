@@ -1,0 +1,556 @@
+[
+  {
+    "es": "Cafés",
+    "en": "Coffee",
+    "items": [
+      {
+        "name": "Espresso simple",
+        "es": "",
+        "en": "Single espresso",
+        "prices": [
+          4500
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Espresso doble",
+        "es": "",
+        "en": "Double espresso",
+        "prices": [
+          6100
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Café para llevar",
+        "es": "De expendedora · Elegí en caja",
+        "en": "Takeaway coffee from the vending machine",
+        "prices": [
+          4000,
+          8000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Americano",
+        "es": "Espresso con agua caliente",
+        "en": "Espresso with hot water",
+        "prices": [
+          4500
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Americano frío",
+        "es": "Espresso, agua fría y hielo",
+        "en": "Iced Americano",
+        "prices": [
+          5000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Cortado",
+        "es": "Espresso con un toque de leche",
+        "en": "Espresso with a splash of milk",
+        "prices": [
+          5000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Café con leche",
+        "es": "Café y leche caliente",
+        "en": "Coffee with hot milk",
+        "prices": [
+          5000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Lágrima",
+        "es": "Leche caliente con un toque de café",
+        "en": "Hot milk with a dash of espresso",
+        "prices": [
+          5000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Capuchino",
+        "es": "Espresso con leche y una capa de espuma",
+        "en": "Espresso with steamed milk and foam",
+        "prices": [
+          5500
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Latte",
+        "es": "Espresso con abundante leche y poca espuma",
+        "en": "Espresso with steamed milk and a little foam",
+        "prices": [
+          5500
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Flat white",
+        "es": "Doble espresso con leche texturizada",
+        "en": "Double espresso with silky steamed milk",
+        "prices": [
+          6500
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Mocaccino",
+        "es": "Espresso, leche y chocolate",
+        "en": "Espresso with milk and chocolate",
+        "prices": [
+          6500
+        ],
+        "unit": ""
+      }
+    ]
+  },
+  {
+    "es": "Para acompañar",
+    "en": "Light bites",
+    "items": [
+      {
+        "name": "Medialunas dulces o saladas",
+        "es": "",
+        "en": "Sweet or savoury Argentine crescent rolls",
+        "prices": [
+          1200
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Facturas",
+        "es": "",
+        "en": "Assorted Argentine pastries",
+        "prices": [
+          1200
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Cañoncito",
+        "es": "",
+        "en": "Puff pastry roll filled with dulce de leche",
+        "prices": [
+          3000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Tostadas con dulce y manteca",
+        "es": "",
+        "en": "Toast with jam and butter",
+        "prices": [
+          3000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Huevos revueltos",
+        "es": "",
+        "en": "Scrambled eggs",
+        "prices": [
+          3000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Tostado de jamón y queso",
+        "es": "",
+        "en": "Toasted ham and cheese sandwich",
+        "prices": [
+          4500
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Sacramento de jamón y queso",
+        "es": "",
+        "en": "Ham and cheese crescent roll",
+        "prices": [
+          850
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Chipá",
+        "es": "",
+        "en": "Cassava and cheese bread",
+        "prices": [
+          2000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Bizcochos",
+        "es": "",
+        "en": "Savoury biscuits",
+        "prices": [
+          2000
+        ],
+        "unit": "100 g"
+      }
+    ]
+  },
+  {
+    "es": "Otras bebidas",
+    "en": "Other drinks",
+    "items": [
+      {
+        "name": "Té",
+        "es": "",
+        "en": "Tea",
+        "prices": [
+          2000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Leche caliente",
+        "es": "",
+        "en": "Hot milk",
+        "prices": [
+          3650
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Chocolate clásico o suave",
+        "es": "",
+        "en": "Classic or mild hot chocolate",
+        "prices": [
+          3650
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Submarino",
+        "es": "",
+        "en": "Hot milk with a chocolate bar to melt",
+        "prices": [
+          6100
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Agua caliente para mate",
+        "es": "",
+        "en": "Hot water for mate",
+        "prices": [
+          500
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Jugo",
+        "es": "Naranja, manzana o multifruta",
+        "en": "Orange, apple or mixed fruit juice",
+        "prices": [
+          3000
+        ],
+        "unit": "1 L"
+      }
+    ]
+  },
+  {
+    "es": "Delicias",
+    "en": "Cakes & sweets",
+    "items": [
+      {
+        "name": "Torta Rogel",
+        "es": "",
+        "en": "Layers of pastry, dulce de leche and meringue",
+        "prices": [
+          10000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Chocotorta",
+        "es": "",
+        "en": "Chocolate biscuit cake with dulce de leche",
+        "prices": [
+          8000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Lemon pie",
+        "es": "",
+        "en": "Lemon meringue pie",
+        "prices": [
+          8000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Tarta de ricota",
+        "es": "",
+        "en": "Sweet ricotta tart",
+        "prices": [
+          8000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Tartas de la casa",
+        "es": "Coco y dulce de leche, chocolate, frutos secos, membrillo o batata",
+        "en": "Coconut and dulce de leche, chocolate, nuts, quince or sweet potato",
+        "prices": [
+          7000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Pastafrola de membrillo o batata",
+        "es": "",
+        "en": "Quince or sweet potato lattice tart",
+        "prices": [
+          5000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Tartaleta",
+        "es": "",
+        "en": "Individual sweet tart",
+        "prices": [
+          4000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Bizcochuelo",
+        "es": "",
+        "en": "Light sponge cake",
+        "prices": [
+          8000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Porción de budín",
+        "es": "",
+        "en": "Slice of loaf cake",
+        "prices": [],
+        "unit": ""
+      },
+      {
+        "name": "Alfajor de maicena",
+        "es": "",
+        "en": "Cornstarch cookie filled with dulce de leche",
+        "prices": [
+          3000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Alfajor de chocolate",
+        "es": "",
+        "en": "Chocolate sandwich cookie",
+        "prices": [
+          3000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Trufa",
+        "es": "",
+        "en": "Chocolate truffle",
+        "prices": [
+          2000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Galletitas",
+        "es": "",
+        "en": "Assorted cookies",
+        "prices": [
+          1800
+        ],
+        "unit": "100 g"
+      }
+    ]
+  },
+  {
+    "es": "Salados",
+    "en": "Savoury bites",
+    "items": [
+      {
+        "name": "Pebete de jamón y queso",
+        "es": "",
+        "en": "Soft roll with ham and cheese",
+        "prices": [
+          4200
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Pizzetas",
+        "es": "",
+        "en": "Mini pizzas",
+        "prices": [
+          1500
+        ],
+        "unit": "100 g"
+      },
+      {
+        "name": "Focaccia",
+        "es": "",
+        "en": "Italian flatbread",
+        "prices": [
+          4000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Torta frita",
+        "es": "",
+        "en": "Fried dough with a soft centre",
+        "prices": [
+          500
+        ],
+        "unit": ""
+      }
+    ]
+  },
+  {
+    "es": "Almuerzo",
+    "en": "Lunch",
+    "items": [
+      {
+        "name": "Sándwich de milanesa",
+        "es": "",
+        "en": "Breaded cutlet sandwich",
+        "prices": [
+          15000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Lomito",
+        "es": "",
+        "en": "Steak sandwich",
+        "prices": [
+          16000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Hamburguesa simple",
+        "es": "",
+        "en": "Single burger",
+        "prices": [
+          12000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Hamburguesa doble",
+        "es": "",
+        "en": "Double burger",
+        "prices": [
+          15000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Pancho",
+        "es": "",
+        "en": "Hot dog",
+        "prices": [
+          6000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Empanada de jamón y queso",
+        "es": "",
+        "en": "Ham and cheese empanada",
+        "prices": [
+          1400
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Empanada de carne o pollo",
+        "es": "",
+        "en": "Beef or chicken empanada",
+        "prices": [
+          2000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Tarta de jamón y queso",
+        "es": "",
+        "en": "Ham and cheese tart",
+        "prices": [
+          25000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Pizza de muzzarella",
+        "es": "",
+        "en": "Mozzarella pizza",
+        "prices": [
+          18000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Pizza napolitana o especial",
+        "es": "",
+        "en": "Napolitana or house special pizza",
+        "prices": [
+          20000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Pizza de campo",
+        "es": "",
+        "en": "Country-style pizza",
+        "prices": [
+          22000
+        ],
+        "unit": ""
+      }
+    ]
+  },
+  {
+    "es": "Guarniciones",
+    "en": "Side dishes",
+    "items": [
+      {
+        "name": "Ensalada",
+        "es": "",
+        "en": "Salad",
+        "prices": [
+          7000
+        ],
+        "unit": ""
+      },
+      {
+        "name": "Porción de papas fritas",
+        "es": "",
+        "en": "Portion of fries",
+        "prices": [
+          8000
+        ],
+        "unit": ""
+      }
+    ]
+  }
+]
