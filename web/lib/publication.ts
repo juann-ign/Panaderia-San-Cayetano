@@ -13,32 +13,58 @@ export function publicOrigin(value?: string) {
 }
 
 export const origin = publicOrigin(process.env.SITE_URL);
-export function pageUrls(base: string, menu: boolean, trailing = process.env.SC_STATIC_PREVIEW === "1") {
-  const suffix = (menu ? "/menu" : "") + (trailing ? "/" : "");
-  const en = base + "/en" + suffix;
-  return { es: base + "/es" + suffix, en, "x-default": en };
+
+export const sections = ["home", "menu", "catalogo"] as const;
+type Section = (typeof sections)[number];
+
+export function pageUrls(base: string, section: Section, trailing = process.env.SC_STATIC_PREVIEW === "1") {
+  const suffix = (section === "home" ? "" : "/" + section) + (trailing ? "/" : "");
+  const es = base + "/es" + suffix;
+  return { es, en: base + "/en" + suffix, "x-default": es };
 }
 
-export function pageMetadata(lang: Lang, menu: boolean, brand: string, town: string): Metadata {
-  const es = lang === "es";
-  const title = menu ? (es ? "Menú" : "Menu") + " · " + brand : brand + " · " + town;
-  const description = menu
-    ? (es
-      ? "Explorá las facturas, empanadas y bebidas de San Cayetano en Gobernador Gregores. Guardá tus favoritos para mostrarlos en el local."
-      : "Browse pastries, empanadas and drinks in Gobernador Gregores. Save your picks and show them in Spanish at the counter.")
-    : (es
-      ? "Panadería familiar y cafetería en Gobernador Gregores, Santa Cruz. Conocé nuestra carta, horarios y ubicación."
-      : "Family bakery and café in Gobernador Gregores, Patagonia. Explore Argentine pastries, coffee, opening hours and directions.");
+const copy = {
+  home: {
+    es: ["Panadería San Cayetano | Gobernador Gregores, Santa Cruz",
+      "Panadería y cafetería familiar en Antártida Argentina 25, Gobernador Gregores. Desde 2002 hacemos pan y facturas. Mirá la carta, los horarios y cómo llegar.",
+      "Panadería San Cayetano en Gobernador Gregores"],
+    en: ["San Cayetano Bakery & Café | Gobernador Gregores, Patagonia",
+      "Family bakery and café in Gobernador Gregores, Santa Cruz, Argentina. Stop for coffee and medialunas. See opening hours, directions and our café menu.",
+      "San Cayetano bakery in Gobernador Gregores"],
+  },
+  menu: {
+    es: ["Carta y precios | San Cayetano · Gobernador Gregores",
+      "Consultá los precios en pesos argentinos de cafés, desayunos, almuerzos y pizzas en el salón de Panadería San Cayetano. Abierto todos los días.",
+      "Desayuno en la cafetería San Cayetano"],
+    en: ["Café menu and prices | San Cayetano · Gobernador Gregores",
+      "Browse coffee, breakfast, lunch and pizzas at San Cayetano in Gobernador Gregores. Prices in Argentine pesos. Open daily, including public holidays.",
+      "Breakfast at San Cayetano café"],
+  },
+  catalogo: {
+    es: ["Pan, facturas y pastelería | Panadería San Cayetano",
+      "Descubrí las medialunas, alfajores, tartas y salados de San Cayetano en Gobernador Gregores. Mirá las fotos y guardá tus favoritos para pedir en el mostrador.",
+      "Pasta frola de Panadería San Cayetano"],
+    en: ["Pastries, bread and savouries | San Cayetano Bakery",
+      "Explore Argentine pastries, alfajores, savouries and drinks at San Cayetano in Gobernador Gregores. Browse photos and save favourites to show at the counter.",
+      "Pasta frola at San Cayetano bakery"],
+  },
+};
+
+export function pageMetadata(lang: Lang, section: Section): Metadata {
+  const [title, description, alt] = copy[section][lang];
   if (!origin) return { title, description, robots: { index: false, follow: false } };
-  const languages = pageUrls(origin, menu);
-  const image = origin + (menu ? "/menu/medialuna.webp" : "/nevada-lg.webp");
+  const languages = pageUrls(origin, section);
+  const image = { url: origin + "/social/" + section + ".jpg", alt };
   return {
     title, description,
+    robots: { index: true, follow: true, "max-image-preview": "large" },
     alternates: { canonical: languages[lang], languages },
     openGraph: {
-      type: "website", siteName: brand, title, description,
-      locale: es ? "es_AR" : "en_GB", url: languages[lang],
-      images: [{ url: image, alt: menu ? "Medialuna · " + brand : brand + " · " + town }],
+      type: "website", siteName: "Panadería San Cayetano", title, description,
+      locale: lang === "es" ? "es_AR" : "en_GB",
+      alternateLocale: lang === "es" ? "en_GB" : "es_AR",
+      url: languages[lang],
+      images: [{ ...image, width: 1200, height: 630, type: "image/jpeg" }],
     },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };

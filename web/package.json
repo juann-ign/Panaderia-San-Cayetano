@@ -9,6 +9,7 @@
     "catalogo": "node scripts/catalog.mjs",
     "fotos": "node scripts/catalog.mjs --fotos",
     "dev": "next dev",
+    "prebuild": "node scripts/social-images.mjs",
     "build": "next build",
     "build:pages": "node scripts/build-pages.mjs",
     "postbuild": "node scripts/menu-thumbnails.mjs",

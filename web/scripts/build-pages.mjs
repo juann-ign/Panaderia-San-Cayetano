@@ -11,7 +11,7 @@ execFileSync(process.execPath, [process.env.npm_execpath, "run", "build"], {
   stdio: "inherit",
   env: { ...process.env, SC_STATIC_PREVIEW: "1" },
 });
-await writeFile("out/_redirects", "/ /en/ 302\n");
+await writeFile("out/_redirects", `/ ${origin ?? ""}/es/ 301\n`);
 await writeFile("out/_headers", `/*
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff

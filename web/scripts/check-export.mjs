@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { readdir, readFile, stat } from "node:fs/promises";
 import { join, sep } from "node:path";
-import { pageUrls } from "../lib/publication.ts";
-import { languages } from "../lib/site.ts";
+import sharp from "sharp";
+import groups from "../lib/salon.json" with { type: "json" };
+import { pageUrls, sections } from "../lib/publication.ts";
+import { bakery, languages } from "../lib/site.ts";
 import products from "../lib/menu.json" with { type: "json" };
 
 // Validate the artifact itself, including assets copied by Next from public/.
@@ -22,20 +24,40 @@ export async function checkExport(dir, origin) {
   const read = (name) => readFile(join(dir, name), "utf8");
   const robots = await read("robots.txt");
   const sitemap = await read("sitemap.xml");
-  assert.equal((await read("_redirects")).trim(), "/ /en/ 302");
-  assert.ok((await read("index.html")).includes("url=/en/"));
+  assert.equal((await read("_redirects")).trim(), `/ ${origin ?? ""}/es/ 301`);
+  assert.ok((await read("index.html")).includes("url=/es/"));
   if (origin) assert.ok(robots.includes("Sitemap: " + origin + "/sitemap.xml"));
   else assert.ok(robots.includes("Disallow: /"));
-  assert.equal((sitemap.match(/<loc>/g) ?? []).length, origin ? 4 : 0);
+  assert.equal((sitemap.match(/<loc>/g) ?? []).length, origin ? sections.length * languages.length : 0);
   for (const lang of languages) {
     assert.ok((await read("404.html")).includes('href="/' + lang + '/catalogo/"'));
-    for (const menu of [false, true]) {
-      const path = lang + (menu ? "/menu/" : "/");
+    for (const section of sections) {
+      const path = lang + (section === "home" ? "/" : "/" + section + "/");
       const html = await read(path + "index.html");
       assert.ok(html.includes('<html lang="' + lang + '"'));
       assert.equal(html.includes('name="robots" content="noindex'), !origin);
+      for (const account of [bakery.instagram, bakery.facebook]) {
+        assert.ok(html.includes('href="' + account + '"'), path + " social link");
+      }
       if (origin) {
-        const url = pageUrls(origin, menu, true)[lang];
+        const image = "social/" + section + ".jpg";
+        const meta = await sharp(join(dir, image)).metadata();
+        assert.deepEqual([meta.width, meta.height, meta.format], [1200, 630, "jpeg"]);
+        assert.ok(html.includes('property="og:image" content="' + origin + '/' + image + '"'));
+        assert.ok(html.includes('name="twitter:image" content="' + origin + '/' + image + '"'));
+        const blocks = [...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)]
+          .map(match => JSON.parse(match[1]));
+        if (section === "home") {
+          assert.ok(files.has("social/logo.png"));
+          assert.deepEqual(blocks[0].sameAs, [bakery.instagram, bakery.facebook]);
+          assert.equal(blocks[1]["@type"], "WebSite");
+        }
+        if (section === "menu") {
+          const items = blocks[0].hasMenuSection.flatMap(group => group.hasMenuItem);
+          assert.deepEqual(items.map(item => (item.offers ?? []).map(o => o.price)),
+            groups.flatMap(group => group.items.map(item => item.prices)));
+        }
+        const url = pageUrls(origin, section, true)[lang];
         assert.ok(html.includes('rel="canonical" href="' + url + '"'), url);
         assert.ok(sitemap.includes("<loc>" + url + "</loc>"), url);
       }
@@ -44,7 +66,7 @@ export async function checkExport(dir, origin) {
         const entry = !target || target.endsWith("/") ? target + "index.html" : target;
         assert.ok(files.has(entry), path + " → " + link);
       }
-      if (!menu) continue;
+      if (section !== "menu") continue;
       assert.ok(html.includes('data-salon'), "Falta la carta en " + path);
       assert.ok(html.includes('href="/' + lang + '/catalogo/"'));
       assert.ok(html.includes("writereview?placeid="));

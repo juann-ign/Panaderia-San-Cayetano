@@ -7,10 +7,10 @@ if (process.env.SC_STATIC_PREVIEW === "1") {
   const { default: sharp } = await import("sharp");
   await copyFile("scripts/not-found.html", "out/404.html");
   await copyFile("scripts/not-found.html", "out/404/index.html");
-  await writeFile("out/index.html", `<!doctype html><html lang="en"><head>
+  await writeFile("out/index.html", `<!doctype html><html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,follow"><title>San Cayetano</title>
-<meta http-equiv="refresh" content="0; url=/en/"></head>
+<meta http-equiv="refresh" content="0; url=/es/"></head>
 <body><a href="/en/">English</a> · <a lang="es" href="/es/">Español</a></body></html>\n`);
   const dir = "out/menu/thumbs";
   await mkdir(dir, { recursive: true });

@@ -25,6 +25,10 @@ const schema = {
   "@context": "https://schema.org",
   "@type": ["Bakery", "CafeOrCoffeeShop"],
   name: bakery.name,
+  alternateName: "San Cayetano",
+  foundingDate: "2002",
+  sameAs: [bakery.instagram, bakery.facebook],
+  geo: { "@type": "GeoCoordinates", latitude: -48.747718, longitude: -70.261017 },
   address: {
     "@type": "PostalAddress",
     streetAddress: bakery.street,
@@ -50,8 +54,10 @@ export default async function Home({ params }: Route) {
   const menu = "/" + lang + "/catalogo";
   const structuredData = origin ? {
     ...schema,
-    url: pageUrls(origin, false)[lang],
-    hasMenu: pageUrls(origin, true)[lang],
+    "@id": origin + "/#bakery",
+    url: pageUrls(origin, "home").es,
+    hasMenu: pageUrls(origin, "menu")[lang],
+    logo: origin + "/social/logo.png",
     image: [origin + "/gallery/front.webp", origin + "/menu/medialuna.webp"],
   } : schema;
   const mapLink = (
@@ -79,6 +85,20 @@ export default async function Home({ params }: Route) {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
+      {origin && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "@id": origin + "/#website",
+            url: origin + "/",
+            name: bakery.name,
+            alternateName: "San Cayetano Gregores",
+            inLanguage: ["es-AR", "en"],
+            publisher: { "@id": origin + "/#bakery" },
+          }).replace(/</g, "\\u003c"),
+        }} />
+      )}
       <HomeMotion />
       <section className="hero">
         <PhotoRail kind="hero" lang={lang} />
@@ -196,7 +216,7 @@ export default async function Home({ params }: Route) {
           </h2>
           <p className="intro">
             {es
-              ? "Abrimos en Gobernador Gregores y elegimos el nombre de San Cayetano, patrono del pan y del trabajo. Hoy compartimos el salón con vecinos y viajeros rumbo a El Calafate."
+              ? "Abrimos Panadería San Cayetano en Gobernador Gregores y elegimos el nombre en honor al patrono del pan y del trabajo. Hoy compartimos el salón con vecinos y viajeros rumbo a El Calafate."
               : "We opened in Gobernador Gregores and named our bakery after San Cayetano, the patron saint of bread and work. Today, locals and travellers heading to El Calafate share our tables."}
           </p>
         </div>

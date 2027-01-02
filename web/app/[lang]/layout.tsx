@@ -15,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Route) {
   const { lang } = await params;
   if (lang !== "es" && lang !== "en") notFound();
-  return pageMetadata(lang, false, bakery.name, bakery.town);
+  return pageMetadata(lang, "home");
 }
 export default async function Layout({
   children,
@@ -42,6 +42,15 @@ export default async function Layout({
                 <br />
                 Santa Cruz, Patagonia Argentina
               </p>
+              <nav aria-label={lang === "es" ? "Redes sociales" : "Social media"}
+                className="mt-2 flex gap-5 text-sm font-bold">
+                <a className="inline-flex min-h-11 items-center" href={bakery.instagram} rel="me">
+                  Instagram ↗
+                </a>
+                <a className="inline-flex min-h-11 items-center" href={bakery.facebook} rel="me">
+                  Facebook ↗
+                </a>
+              </nav>
             </div>
             <Link href={"/" + lang + "/catalogo"}>
               {lang === "es" ? "Menú" : "Menu"}

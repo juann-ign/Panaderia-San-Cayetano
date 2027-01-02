@@ -16,7 +16,7 @@ npm ci
 npm run dev
 ```
 
-Abrí [la portada en inglés](http://localhost:3000/en) o [en español](http://localhost:3000/es). La carta de salón está en [inglés](http://localhost:3000/en/menu) y [español](http://localhost:3000/es/menu). La raíz redirige a inglés. No hacen falta claves, archivos de entorno ni base de datos.
+Abrí [la portada en inglés](http://localhost:3000/en) o [en español](http://localhost:3000/es). La carta de salón está en [inglés](http://localhost:3000/en/menu) y [español](http://localhost:3000/es/menu). La raíz redirige a español. No hacen falta claves, archivos de entorno ni base de datos.
 
 Para probarlo en un celular de la misma red de confianza, usá la dirección de red que muestra Next al iniciar el servidor. En el teléfono, localhost apunta al propio teléfono.
 
@@ -72,11 +72,11 @@ La integración a `develop` queda para revisión. Antes de publicar, configurá 
 
 ## Vista previa estática
 
-En Bash ejecutá `SC_STATIC_PREVIEW=1 npm run build` dentro de `web/`. El resultado en `out/` tiene las rutas `/en/` y `/es/` con sus menús y un índice que redirige a inglés. La compilación normal de Next.js mantiene su propia redirección y la optimización de imágenes.
+En Bash ejecutá `SC_STATIC_PREVIEW=1 npm run build` dentro de `web/`. El resultado en `out/` tiene las rutas `/en/` y `/es/` con sus menús y un índice que redirige a español. La compilación normal de Next.js mantiene su propia redirección y la optimización de imágenes.
 
 ## Dominio público
 
-Dejá `SITE_URL` sin definir en las vistas previas. Las páginas llevan `noindex` y se desactiva el rastreo. Esto no sustituye los controles de acceso privados. Solo en producción, configurá `SITE_URL` antes de compilar con el origen HTTPS definitivo sin ruta, parámetros ni fragmentos. Comprobá que `/robots.txt` apunte a `/sitemap.xml`, que el mapa incluya las cuatro páginas y que el enlace canónico y la vista previa de cada menú usen ese dominio.
+Dejá `SITE_URL` sin definir en las vistas previas. Las páginas llevan `noindex` y se desactiva el rastreo. Esto no sustituye los controles de acceso privados. Solo en producción, configurá `SITE_URL` antes de compilar con el origen HTTPS definitivo sin ruta, parámetros ni fragmentos. Comprobá que `/robots.txt` apunte a `/sitemap.xml`, que el mapa incluya las seis páginas y que el enlace canónico y la vista previa de cada menú usen ese dominio.
 
 ## Cómo publicar la web en Cloudflare Pages
 

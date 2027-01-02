@@ -14,9 +14,9 @@ test("preview has no public origin and public alternates keep the menu route", (
     assert.throws(() => publicOrigin(value));
   }
   const origin = publicOrigin("https://example.org/");
-  assert.equal(pageUrls(origin, false, false).es, "https://example.org/es");
-  assert.deepEqual(pageUrls(origin, true, true), {
-    en: "https://example.org/en/menu/", es: "https://example.org/es/menu/", "x-default": "https://example.org/en/menu/",
+  assert.equal(pageUrls(origin, "home", false).es, "https://example.org/es");
+  assert.deepEqual(pageUrls(origin, "menu", true), {
+    en: "https://example.org/en/menu/", es: "https://example.org/es/menu/", "x-default": "https://example.org/es/menu/",
   });
 });
 
