@@ -9,6 +9,7 @@ import {
   Search,
 } from "lucide-react";
 import { bakery, languages, type Lang } from "@/lib/site";
+import { SocialLinks } from "@/components/social-links";
 import groups from "@/lib/salon.json";
 
 const fold = (text: string) =>
@@ -279,6 +280,9 @@ export default function Salon({ lang }: { lang: Lang }) {
             </button>
           </section>
         )}
+        <div className="mt-6 flex justify-center border-t border-current/20 print:hidden">
+          <SocialLinks lang={lang} />
+        </div>
       </div>
       <footer>
         <a href={bakery.review} target="_blank" rel="noopener noreferrer">

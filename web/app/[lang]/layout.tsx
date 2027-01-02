@@ -1,3 +1,4 @@
+import { SocialLinks } from "@/components/social-links";
 import "@fontsource/norican/latin-400.css";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/fraunces";
@@ -42,15 +43,7 @@ export default async function Layout({
                 <br />
                 Santa Cruz, Patagonia Argentina
               </p>
-              <nav aria-label={lang === "es" ? "Redes sociales" : "Social media"}
-                className="mt-2 flex gap-5 text-sm font-bold">
-                <a className="inline-flex min-h-11 items-center" href={bakery.instagram} rel="me">
-                  Instagram ↗
-                </a>
-                <a className="inline-flex min-h-11 items-center" href={bakery.facebook} rel="me">
-                  Facebook ↗
-                </a>
-              </nav>
+              <SocialLinks lang={lang} />
             </div>
             <Link href={"/" + lang + "/catalogo"}>
               {lang === "es" ? "Menú" : "Menu"}

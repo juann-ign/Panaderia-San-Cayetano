@@ -48,6 +48,7 @@ async function check(browser, width) {
     assert.ok(await page.getByText("Espresso simple", { exact: true }).isVisible());
     assert.match(await page.locator("[data-salon] .price").first().innerText(), /\$[\d.]+/);
     await fits();
+    assert.equal(await page.locator('[data-salon] a[rel="me"]:visible').count(), 2);
     await search.fill("budin");
     await page.getByText("Porción de budín", { exact: true }).waitFor();
     await search.clear();
@@ -175,9 +176,14 @@ async function check(browser, width) {
     await page.goto("http://127.0.0.1:4173/es/");
     await fits();
     await tap("Navegación");
-    await page.locator('nav a[href$="#review"]').waitFor();
+    await page.locator('#navigation a[href$="#review"]').waitFor();
     await button("Navegación").press("Escape");
-    await page.locator("nav").waitFor({ state: "hidden" });
+    await page.locator("#navigation").waitFor({ state: "hidden" });
+    for (const name of ["Instagram", "Facebook"]) {
+      const account = page.locator("footer").getByRole("link", { name: new RegExp(name) });
+      assert.ok(await account.isVisible(), name + " link is hidden on mobile");
+      assert.ok((await account.boundingBox()).height >= 44, name + " link is too small");
+    }
     await page.locator('#visit a[href*="/maps/dir/"]').waitFor();
     await page.locator('#visit a[href*="/maps/search/"]').waitFor();
     await page.locator(".lunch-link").tap();
