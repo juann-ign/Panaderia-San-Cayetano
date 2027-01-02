@@ -99,3 +99,11 @@ Dejá `SITE_URL` sin definir en las vistas previas. Las páginas llevan `noindex
 El comando revisa los enlaces internos, fotos, miniaturas, fichas, metadatos, límites de archivos y la ausencia de material interno en la exportación. Solo se publica `web/out/`. Dejá la caja, las credenciales, los datos de ventas y las copias de seguridad en el entorno privado de gestión.
 
 Referencias de Cloudflare para [Next.js estático](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/), [configuración de compilación](https://developers.cloudflare.com/pages/configuration/build-configuration/), [ramas](https://developers.cloudflare.com/pages/configuration/branch-build-controls/) y [límites](https://developers.cloudflare.com/pages/platform/limits/).
+
+### Comprobar Web Analytics después de publicar
+
+Al activar [Web Analytics en Pages](https://developers.cloudflare.com/pages/how-to/web-analytics/), Cloudflare incorpora el script a partir del siguiente despliegue. Evitá agregar otra copia en el código de Next.js.
+
+1. Abrí la carta del QR en el dominio de producción con la pestaña Red del navegador abierta y sin bloqueadores para esa prueba.
+2. Verificá que se cargue una sola copia de `beacon.min.js` y que el navegador envíe una solicitud de medición a `/cdn-cgi/rum`. Si hace falta, cambiá de pestaña para completar la medición.
+3. Revisá el panel Web Analytics con el dominio de producción seleccionado. Las vistas de `/es/menu/` y `/en/menu/` incluyen accesos por cualquier enlace a la carta.
